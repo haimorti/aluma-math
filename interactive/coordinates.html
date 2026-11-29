@@ -1,0 +1,364 @@
+<title>צעדים במערכת הצירים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* פריסה: עמודה אחת של "תחנות" ממוספרות (סדר לימוד אמיתי), בכל תחנה שרטוט חי + הסבר קצר.
+   קוד צבע קבוע לכל הדף: x תמיד כחול (צעדים ימינה), y תמיד כתום (צעדים למעלה). */
+:root {
+  --bg: #f6f7fb; --card: #ffffff; --ink: #1c2233; --muted: #5d6478; --line: #dde1ec; --grid: #e6e9f2;
+  --x: #1d5fe0; --x-soft: #dbe6fd; --y: #e8590c; --y-soft: #fde5d4; --rect: #fff2b3; --rect-line: #b88a00;
+  --ok: #15803d; --bad: #c2410c; --btn: #1c2233; --btn-ink: #ffffff;
+  --display: "Rubik", "Heebo", "Arial Hebrew", sans-serif; --body: "Heebo", "Arial Hebrew", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151d; --card: #1b1f2a; --ink: #eef0f6; --muted: #a3a9ba; --line: #2e3443; --grid: #283041;
+  --x: #6c9cff; --x-soft: #1f2d4d; --y: #ff9354; --y-soft: #43281a; --rect: #4a3f12; --rect-line: #e2b93b;
+  --ok: #4ade80; --bad: #fb923c; --btn: #eef0f6; --btn-ink: #12151d; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12151d; --card: #1b1f2a; --ink: #eef0f6; --muted: #a3a9ba; --line: #2e3443; --grid: #283041;
+  --x: #6c9cff; --x-soft: #1f2d4d; --y: #ff9354; --y-soft: #43281a; --rect: #4a3f12; --rect-line: #e2b93b;
+  --ok: #4ade80; --bad: #fb923c; --btn: #eef0f6; --btn-ink: #12151d; color-scheme: dark; }
+
+html { direction: rtl; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px; }
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.xc { color: var(--x); font-weight: 700; } .yc { color: var(--y); font-weight: 700; }
+h1 { font-family: var(--display); font-size: 1.9rem; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 1.3rem; margin: 0; text-wrap: balance; }
+.rule { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.rule div { border-radius: 12px; padding: 10px 14px; font-weight: 500; }
+.rule .rx { background: var(--x-soft); } .rule .ry { background: var(--y-soft); }
+.rule b { font-family: var(--display); font-size: 1.25rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex;
+  flex-direction: column; gap: 12px; min-width: 0; }
+.step-no { font-family: var(--display); color: var(--muted); font-size: .9rem; letter-spacing: .04em; }
+.say { min-height: 3.2em; background: var(--bg); border-radius: 10px; padding: 8px 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.stepper { display: flex; align-items: center; gap: 6px; direction: ltr; }
+.stepper .v { min-width: 2ch; text-align: center; font-family: var(--display); font-size: 1.3rem; }
+button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 8px 14px; cursor: pointer;
+  background: var(--btn); color: var(--btn-ink); }
+button.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+button.sq { width: 38px; height: 38px; padding: 0; font-size: 1.3rem; }
+button.sx { background: var(--x); color: #fff; } button.sy { background: var(--y); color: #fff; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--x); outline-offset: 2px; }
+button:disabled { opacity: .4; cursor: default; }
+.svgbox { overflow-x: auto; }
+svg.plane { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; direction: ltr; touch-action: manipulation; }
+input[type=range] { width: 200px; max-width: 100%; accent-color: var(--y); }
+.quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.quiz label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.quiz input { width: 3.2em; font: inherit; font-family: var(--display); text-align: center; padding: 4px; border-radius: 8px;
+  border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.fb.ok { color: var(--ok); font-weight: 700; } .fb.bad { color: var(--bad); font-weight: 700; }
+.tip { color: var(--muted); font-size: .95rem; }
+@media (max-width: 480px) { .rule { grid-template-columns: 1fr; } h1 { font-size: 1.55rem; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>צעדים במערכת הצירים</h1>
+    <p class="tip">כל נקודה היא הוראת הליכה. תמיד מתחילים מ-0 (ראשית הצירים).</p>
+    <div class="rule">
+      <div class="rx"><b class="xc">x</b> = כמה צעדים <b>ימינה</b> · המספר <b>הראשון</b></div>
+      <div class="ry"><b class="yc">y</b> = כמה צעדים <b>למעלה</b> · המספר <b>השני</b></div>
+    </div>
+  </header>
+
+  <section class="card" id="c1">
+    <span class="step-no">תחנה 1</span>
+    <h2>איך מגיעים לנקודה</h2>
+    <div class="controls">
+      <div class="stepper"><button class="sq sx" id="xm" aria-label="פחות צעדים ימינה">−</button>
+        <span class="xc">x =</span><span class="v xc" id="xv">5</span>
+        <button class="sq sx" id="xp" aria-label="עוד צעד ימינה">+</button></div>
+      <div class="stepper"><button class="sq sy" id="ym" aria-label="פחות צעדים למעלה">−</button>
+        <span class="yc">y =</span><span class="v yc" id="yv">3</span>
+        <button class="sq sy" id="yp" aria-label="עוד צעד למעלה">+</button></div>
+      <button id="go1">▶ הליכה מ-0</button>
+    </div>
+    <div class="svgbox"><svg class="plane" id="s1" viewBox="0 0 520 380" role="img" aria-label="מערכת צירים עם נקודה שהולכת"></svg></div>
+    <div class="say" id="say1">בחרי כמה צעדים ימינה (x) וכמה למעלה (y), ולחצי ״הליכה מ-0״. אפשר גם ללחוץ על מקום בשרטוט.</div>
+  </section>
+
+  <section class="card" id="c2">
+    <span class="step-no">תחנה 2</span>
+    <h2>המלבן לא שוכב על ציר ה-x</h2>
+    <div class="controls">
+      <label for="lift">הגובה של הצלע התחתונה:</label>
+      <input type="range" id="lift" min="0" max="3" step="1" value="1">
+      <span class="yc ltr" id="liftv">y = 1</span>
+    </div>
+    <div class="svgbox"><svg class="plane" id="s2" viewBox="0 0 520 380" role="img" aria-label="מלבן במערכת צירים שאפשר להזיז למעלה ולמטה"></svg></div>
+    <div class="say" id="say2"></div>
+  </section>
+
+  <section class="card" id="c3">
+    <span class="step-no">תחנה 3</span>
+    <h2>שאלה 2 בדף 1א׳, צעד אחר צעד</h2>
+    <p class="tip">נתון מלבן שצלעותיו מקבילות לצירים, ושני קודקודים נגדיים שלו:
+      <span class="ltr">P(<span class="xc">2</span>, <span class="yc">1</span>)</span> ו-<span class="ltr">R(<span class="xc">8</span>, <span class="yc">4</span>)</span>.
+      מה שני הקודקודים האחרים, ומה השטח?</p>
+    <div class="controls">
+      <button id="next3">הצעד הבא ←</button>
+      <button class="ghost" id="reset3">מההתחלה</button>
+      <span class="tip" id="cnt3"></span>
+    </div>
+    <div class="svgbox"><svg class="plane" id="s3" viewBox="0 0 520 380" role="img" aria-label="פתרון שאלה 2 שלב אחר שלב"></svg></div>
+    <div class="say" id="say3"></div>
+  </section>
+
+  <section class="card" id="c4">
+    <span class="step-no">תחנה 4</span>
+    <h2>תורך</h2>
+    <p class="tip" id="q4"></p>
+    <div class="quiz">
+      <label>פינה ימנית-תחתונה: <span class="ltr">(<input id="a1x" inputmode="numeric" aria-label="x">,
+        <input id="a1y" inputmode="numeric" aria-label="y">)</span></label>
+      <label>פינה שמאלית-עליונה: <span class="ltr">(<input id="a2x" inputmode="numeric" aria-label="x">,
+        <input id="a2y" inputmode="numeric" aria-label="y">)</span></label>
+      <label>שטח המלבן: <input id="a3" inputmode="numeric" aria-label="שטח"></label>
+    </div>
+    <div class="controls"><button id="check4">בדיקה</button><button class="ghost" id="new4">שאלה חדשה</button></div>
+    <div class="say fb" id="say4">רמז: כל פינה חדשה לוקחת x מנקודה אחת ו-y מהנקודה השנייה.</div>
+    <div class="svgbox"><svg class="plane" id="s4" viewBox="0 0 520 380" role="img" aria-label="שרטוט התשובה"></svg></div>
+  </section>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const S = 44, X0 = 44, Y0 = 336, XMAX = 10, YMAX = 7;
+const px = x => X0 + x * S, py = y => Y0 - y * S;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, a = {}) { const t = el("text", Object.assign({ x, y, "text-anchor": "middle", "font-family": "Heebo, Arial, sans-serif", "font-size": 15, fill: "var(--ink)" }, a), parent); t.textContent = s; return t; }
+function coordLabel(parent, x, y, X, Y, name = "", anchor = "middle") {
+  const t = el("text", { x, y, "text-anchor": anchor, "font-family": "Rubik, Heebo, sans-serif", "font-size": 17, "font-weight": 700, fill: "var(--ink)" }, parent);
+  const part = (s, c) => { const sp = el("tspan", c ? { fill: c } : {}, t); sp.textContent = s; };
+  part(name + "("); part(String(X), "var(--x)"); part(", "); part(String(Y), "var(--y)"); part(")");
+  return t;
+}
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+function tween(ms, f) { return new Promise(res => { if (reduce) { f(1); return res(); } const t0 = performance.now();
+  const tick = now => { const t = Math.min(1, (now - t0) / ms); f(t); t < 1 ? requestAnimationFrame(tick) : res(); }; requestAnimationFrame(tick); }); }
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+function board(svg) {
+  svg.innerHTML = "";
+  const g = el("g", {}, svg);
+  for (let i = 0; i <= XMAX; i++) el("line", { x1: px(i), y1: py(0), x2: px(i), y2: py(YMAX), stroke: "var(--grid)", "stroke-width": 1.2 }, g);
+  for (let j = 0; j <= YMAX; j++) el("line", { x1: px(0), y1: py(j), x2: px(XMAX), y2: py(j), stroke: "var(--grid)", "stroke-width": 1.2 }, g);
+  el("line", { x1: px(0), y1: py(0), x2: px(XMAX) + 18, y2: py(0), stroke: "var(--x)", "stroke-width": 2.6 }, g);
+  el("polygon", { points: `${px(XMAX) + 26},${py(0)} ${px(XMAX) + 14},${py(0) - 6} ${px(XMAX) + 14},${py(0) + 6}`, fill: "var(--x)" }, g);
+  el("line", { x1: px(0), y1: py(0), x2: px(0), y2: py(YMAX) - 18, stroke: "var(--y)", "stroke-width": 2.6 }, g);
+  el("polygon", { points: `${px(0)},${py(YMAX) - 26} ${px(0) - 6},${py(YMAX) - 14} ${px(0) + 6},${py(YMAX) - 14}`, fill: "var(--y)" }, g);
+  txt(g, px(XMAX) + 22, py(0) + 22, "x", { fill: "var(--x)", "font-size": 18, "font-weight": 700, "font-style": "italic" });
+  txt(g, px(0) - 18, py(YMAX) - 16, "y", { fill: "var(--y)", "font-size": 18, "font-weight": 700, "font-style": "italic" });
+  for (let i = 1; i <= XMAX; i++) txt(g, px(i), py(0) + 21, i, { fill: "var(--x)", "font-size": 13 });
+  for (let j = 1; j <= YMAX; j++) txt(g, px(0) - 15, py(j) + 5, j, { fill: "var(--y)", "font-size": 13 });
+  txt(g, px(0) - 13, py(0) + 20, "0", { "font-size": 13 });
+  return el("g", {}, svg);
+}
+const ltr = s => `<span class="ltr">${s}</span>`;
+const cx = n => `<span class="xc">${n}</span>`, cy = n => `<span class="yc">${n}</span>`;
+const pt = (X, Y, n = "") => ltr(`${n}(${cx(X)}, ${cy(Y)})`);
+
+/* ---------------- תחנה 1: הליכה לנקודה ---------------- */
+let X = 5, Y = 3, run1 = 0;
+const s1 = document.getElementById("s1"), say1 = document.getElementById("say1");
+let L1 = board(s1);
+function upd1() { document.getElementById("xv").textContent = X; document.getElementById("yv").textContent = Y; }
+async function walk() {
+  const id = ++run1; L1.remove(); L1 = el("g", {}, s1);
+  const trail = el("g", {}, L1), labs = el("g", {}, L1);
+  const w = el("circle", { cx: px(0), cy: py(0), r: 11, fill: "var(--ink)" }, L1);
+  say1.innerHTML = "מתחילים בראשית הצירים, בנקודה " + ltr("(0, 0)") + ".";
+  await sleep(500);
+  for (let i = 1; i <= X; i++) {
+    if (id !== run1) return;
+    const seg = el("line", { x1: px(i - 1), y1: py(0), x2: px(i - 1), y2: py(0), stroke: "var(--x)", "stroke-width": 9, "stroke-linecap": "round", opacity: .45 }, trail);
+    await tween(260, t => { const v = px(i - 1 + ease(t)); w.setAttribute("cx", v); seg.setAttribute("x2", v); });
+    txt(labs, px(i) - S / 2, py(0) - 12, i, { fill: "var(--x)", "font-weight": 700, "font-size": 14 });
+    say1.innerHTML = `צעד ${cx(i)} ימינה${i === X ? ` — הגענו ל-${cx("x = " + X)}. עכשיו עולים.` : ""}`;
+    await sleep(110);
+  }
+  if (X === 0) say1.innerHTML = cx("x = 0") + ": לא הולכים ימינה בכלל, נשארים על ציר ה-y.";
+  await sleep(350);
+  for (let j = 1; j <= Y; j++) {
+    if (id !== run1) return;
+    const seg = el("line", { x1: px(X), y1: py(j - 1), x2: px(X), y2: py(j - 1), stroke: "var(--y)", "stroke-width": 9, "stroke-linecap": "round", opacity: .45 }, trail);
+    await tween(260, t => { const v = py(j - 1 + ease(t)); w.setAttribute("cy", v); seg.setAttribute("y2", v); });
+    txt(labs, px(X) + 16, py(j) + S / 2 + 5, j, { fill: "var(--y)", "font-weight": 700, "font-size": 14, "text-anchor": "start" });
+    say1.innerHTML = `צעד ${cy(j)} למעלה`;
+    await sleep(110);
+  }
+  if (id !== run1) return;
+  w.setAttribute("r", 8); w.setAttribute("fill", "var(--ink)");
+  el("line", { x1: px(X), y1: py(Y), x2: px(0), y2: py(Y), stroke: "var(--y)", "stroke-dasharray": "5 5", "stroke-width": 1.8 }, trail);
+  coordLabel(L1, Math.min(px(X) + 10, 450), py(Y) - 14, X, Y, "", X > 8 ? "end" : "start");
+  say1.innerHTML = `${cx(X)} צעדים ימינה, ואז ${cy(Y)} צעדים למעלה. הנקודה היא ${pt(X, Y)}: ` +
+    `קודם ${cx("x")} ואז ${cy("y")}.` + (Y === 0 ? ` כש-${cy("y = 0")} הנקודה <b>על ציר ה-x</b>.` : "");
+}
+document.getElementById("xp").onclick = () => { X = Math.min(XMAX - 1, X + 1); upd1(); walk(); };
+document.getElementById("xm").onclick = () => { X = Math.max(0, X - 1); upd1(); walk(); };
+document.getElementById("yp").onclick = () => { Y = Math.min(YMAX - 1, Y + 1); upd1(); walk(); };
+document.getElementById("ym").onclick = () => { Y = Math.max(0, Y - 1); upd1(); walk(); };
+document.getElementById("go1").onclick = walk;
+s1.addEventListener("click", e => {
+  const r = s1.getBoundingClientRect(), k = 520 / r.width;
+  const gx = Math.round(((e.clientX - r.left) * k - X0) / S), gy = Math.round((Y0 - (e.clientY - r.top) * k) / S);
+  if (gx < 0 || gy < 0 || gx > XMAX - 1 || gy > YMAX - 1) return;
+  X = gx; Y = gy; upd1(); walk();
+});
+upd1();
+{ // מצב התחלתי: נקודה מוכנה
+  L1.remove(); L1 = el("g", {}, s1);
+  el("line", { x1: px(0), y1: py(0), x2: px(X), y2: py(0), stroke: "var(--x)", "stroke-width": 9, opacity: .45, "stroke-linecap": "round" }, L1);
+  el("line", { x1: px(X), y1: py(0), x2: px(X), y2: py(Y), stroke: "var(--y)", "stroke-width": 9, opacity: .45, "stroke-linecap": "round" }, L1);
+  el("circle", { cx: px(X), cy: py(Y), r: 8, fill: "var(--ink)" }, L1);
+  coordLabel(L1, px(X) + 10, py(Y) - 14, X, Y, "", "start");
+}
+
+/* ---------------- תחנה 2: מלבן מרחף ---------------- */
+const s2 = document.getElementById("s2"), say2 = document.getElementById("say2"), lift = document.getElementById("lift");
+let L2 = board(s2), bNow = 1;
+function draw2(b, final) {
+  L2.remove(); L2 = el("g", {}, s2);
+  const x1 = 2, x2 = 8, h = 3;
+  el("rect", { x: px(x1), y: py(b + h), width: (x2 - x1) * S, height: h * S, fill: "var(--rect)", stroke: "var(--rect-line)", "stroke-width": 3 }, L2);
+  el("line", { x1: px(x1), y1: py(b), x2: px(x2), y2: py(b), stroke: "var(--y)", "stroke-width": 6, "stroke-linecap": "round" }, L2);
+  if (b > 0.02) {
+    el("rect", { x: px(x1), y: py(b), width: (x2 - x1) * S, height: b * S, fill: "var(--y-soft)", opacity: .9 }, L2);
+    const bx = px(x2) + 24;
+    el("line", { x1: bx, y1: py(0), x2: bx, y2: py(b), stroke: "var(--y)", "stroke-width": 3 }, L2);
+    el("line", { x1: bx - 7, y1: py(0), x2: bx + 7, y2: py(0), stroke: "var(--y)", "stroke-width": 3 }, L2);
+    el("line", { x1: bx - 7, y1: py(b), x2: bx + 7, y2: py(b), stroke: "var(--y)", "stroke-width": 3 }, L2);
+    if (final) txt(L2, bx + 12, py(b / 2) + 6, `${b} למעלה`, { fill: "var(--y)", "font-weight": 700, "text-anchor": "start" });
+  }
+  for (const [x, y] of [[x1, b], [x2, b], [x1, b + h], [x2, b + h]]) el("circle", { cx: px(x), cy: py(y), r: 6, fill: "var(--ink)" }, L2);
+  if (final) {
+    coordLabel(L2, px(x1), py(b) + (b > 0 ? 26 : 42), x1, b, "", "middle");
+    coordLabel(L2, px(x2), py(b) + (b > 0 ? 26 : 42), x2, b, "", "middle");
+    coordLabel(L2, px(x1), py(b + h) - 12, x1, b + h);
+    coordLabel(L2, px(x2), py(b + h) - 12, x2, b + h);
+  }
+}
+async function move2(to) {
+  const from = bNow; bNow = to;
+  document.getElementById("liftv").textContent = "y = " + to;
+  await tween(450, t => draw2(from + (to - from) * ease(t), false));
+  draw2(to, true);
+  say2.innerHTML = to === 0
+    ? `עכשיו הצלע התחתונה <b>באמת</b> על ציר ה-x, ולכן לשתי הפינות התחתונות ${cy("y = 0")}: ${pt(2, 0)} ו-${pt(8, 0)}.`
+    : `הצלע התחתונה (בכתום) נמצאת <b>${to} ${to === 1 ? "משבצת" : "משבצות"} מעל</b> ציר ה-x. המלבן <b>מרחף</b> — הוא לא נוגע בציר. ` +
+      `לכל הנקודות על הצלע התחתונה אותו גובה, ולכן אותו ${cy("y = " + to)}: ${pt(2, to)} ו-${pt(8, to)}.`;
+}
+lift.addEventListener("input", () => move2(+lift.value));
+draw2(1, true); move2(1);
+
+/* ---------------- תחנה 3: שאלה 2 צעד אחר צעד ---------------- */
+const s3 = document.getElementById("s3"), say3 = document.getElementById("say3");
+let L3 = board(s3), step3 = 0, run3 = 0;
+const P = [2, 1], R = [8, 4];
+const STEPS = 7;
+function dot(g, [x, y], name, col = "var(--ink)", where = "below") {
+  el("circle", { cx: px(x), cy: py(y), r: 7, fill: col }, g);
+  coordLabel(g, px(x) + (where === "right" ? 12 : 0), py(y) + (where === "below" ? 28 : where === "above" ? -14 : 6), x, y, name, where === "right" ? "start" : "middle");
+}
+function guides(g, [x, y]) {
+  el("line", { x1: px(x), y1: py(y), x2: px(x), y2: py(0), stroke: "var(--x)", "stroke-dasharray": "6 5", "stroke-width": 2.2 }, g);
+  el("line", { x1: px(x), y1: py(y), x2: px(0), y2: py(y), stroke: "var(--y)", "stroke-dasharray": "6 5", "stroke-width": 2.2 }, g);
+}
+async function show3(n) {
+  const id = ++run3; L3.remove(); L3 = el("g", {}, s3);
+  const base = el("g", {}, L3), top = el("g", {}, L3);
+  document.getElementById("cnt3").textContent = `שלב ${n + 1} מתוך ${STEPS}`;
+  document.getElementById("next3").disabled = n >= STEPS - 1;
+  if (n >= 4) el("rect", { x: px(P[0]), y: py(R[1]), width: (R[0] - P[0]) * S, height: (R[1] - P[1]) * S, fill: "var(--rect)", stroke: "var(--rect-line)", "stroke-width": 3 }, base);
+  if (n === 1) guides(top, P);
+  if (n === 2) guides(top, R);
+  dot(top, P, "P", "var(--ink)", "below");
+  dot(top, R, "R", "var(--ink)", "above");
+  const texts = [
+    `מסמנים את שתי הנקודות הנתונות. ${pt(2, 1, "P")} למטה משמאל, ${pt(8, 4, "R")} למעלה מימין. הן פינות <b>נגדיות</b> (באלכסון) של המלבן.`,
+    `${pt(2, 1, "P")}: ${cx(2)} צעדים ימינה ו-${cy(1)} צעד למעלה. שימי לב: P <b>לא</b> על ציר ה-x — היא משבצת אחת מעליו.`,
+    `${pt(8, 4, "R")}: ${cx(8)} צעדים ימינה ו-${cy(4)} צעדים למעלה.`,
+    `<b>פינה ימנית-תחתונה:</b> היא באותה שורה של P (אותו גובה), ולכן ${cy("y = 1")}. היא בדיוק מתחת ל-R, ולכן ${cx("x = 8")}. הפינה היא ${pt(8, 1)}.`,
+    `<b>פינה שמאלית-עליונה:</b> היא בדיוק מעל P, ולכן ${cx("x = 2")}. היא באותה שורה של R, ולכן ${cy("y = 4")}. הפינה היא ${pt(2, 4)}. דנה צודקת!`,
+    `<b>אורך ורוחב:</b> סופרים משבצות, או מחסרים: אורך ${ltr(cx("8 − 2 = 6"))}, רוחב ${ltr(cy("4 − 1 = 3"))}. לא מתחילים לספור מ-0 — מתחילים מהפינה של המלבן.`,
+    `<b>השטח:</b> ${ltr("6 · 3 = 18")} משבצות. ספרי איתי.`
+  ];
+  say3.innerHTML = texts[n];
+  if (n === 3 || n === 4) {
+    const rowY = n === 3 ? P[1] : R[1], colX = n === 3 ? R[0] : P[0];
+    const h = el("line", { x1: px(0), y1: py(rowY), x2: px(0), y2: py(rowY), stroke: "var(--y)", "stroke-width": 4, opacity: .75 }, top);
+    const v = el("line", { x1: px(colX), y1: py(0), x2: px(colX), y2: py(0), stroke: "var(--x)", "stroke-width": 4, opacity: .75 }, top);
+    txt(top, px(XMAX) - 4, py(rowY) - 8, `כאן תמיד y = ${rowY}`, { fill: "var(--y)", "font-weight": 700, "text-anchor": "end", "font-size": 14 });
+    txt(top, px(colX) + 6, py(YMAX) + 4, `כאן תמיד x = ${colX}`, { fill: "var(--x)", "font-weight": 700, "text-anchor": colX > 5 ? "end" : "start", "font-size": 14 });
+    await tween(700, t => { h.setAttribute("x2", px(XMAX * ease(t))); v.setAttribute("y2", py(YMAX * ease(t))); });
+    if (id !== run3) return;
+    const m = n === 3 ? [8, 1] : [2, 4];
+    const ring = el("circle", { cx: px(m[0]), cy: py(m[1]), r: 4, fill: "none", stroke: "var(--ok)", "stroke-width": 4 }, top);
+    await tween(400, t => ring.setAttribute("r", 4 + 12 * t));
+    dot(top, m, "", "var(--ok)", n === 3 ? "below" : "above");
+  }
+  if (n >= 5) {
+    if (n === 4 + 1) {
+      const g = el("g", {}, top);
+      for (let i = 1; i <= 6; i++) { txt(g, px(P[0] + i) - S / 2, py(P[1]) + 20, i, { fill: "var(--x)", "font-weight": 700, "font-size": 14 }); await sleep(140); if (id !== run3) return; }
+      for (let j = 1; j <= 3; j++) { txt(g, px(R[0]) + 16, py(P[1] + j) + S / 2 + 5, j, { fill: "var(--y)", "font-weight": 700, "font-size": 14, "text-anchor": "start" }); await sleep(140); if (id !== run3) return; }
+    } else {
+      let k = 0;
+      for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) {
+        k++;
+        el("rect", { x: px(P[0] + i) + 3, y: py(P[1] + j + 1) + 3, width: S - 6, height: S - 6, rx: 5, fill: "var(--x-soft)" }, base);
+        txt(base, px(P[0] + i) + S / 2, py(P[1] + j) - S / 2 + 6, k, { "font-weight": 700, "font-size": 15 });
+        await sleep(90); if (id !== run3) return;
+      }
+    }
+  }
+}
+document.getElementById("next3").onclick = () => { if (step3 < STEPS - 1) show3(++step3); };
+document.getElementById("reset3").onclick = () => { step3 = 0; show3(0); };
+show3(0);
+
+/* ---------------- תחנה 4: תרגול ---------------- */
+const s4 = document.getElementById("s4"), say4 = document.getElementById("say4");
+let Q = null;
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function newQ() {
+  const x1 = rnd(0, 4), y1 = rnd(1, 3), x2 = rnd(x1 + 2, 9), y2 = rnd(y1 + 2, 6);
+  Q = { x1, y1, x2, y2 };
+  document.getElementById("q4").innerHTML = `מלבן שצלעותיו מקבילות לצירים. הפינה השמאלית-התחתונה היא ${pt(x1, y1, "A")}, ` +
+    `והפינה הימנית-העליונה (הנגדית) היא ${pt(x2, y2, "C")}. מצאי את שתי הפינות האחרות ואת השטח.`;
+  for (const id of ["a1x", "a1y", "a2x", "a2y", "a3"]) document.getElementById(id).value = "";
+  say4.className = "say fb"; say4.innerHTML = "רמז: כל פינה חדשה לוקחת x מנקודה אחת ו-y מהנקודה השנייה.";
+  const g = board(s4);
+  dot(g, [x1, y1], "A", "var(--ink)", "below"); dot(g, [x2, y2], "C", "var(--ink)", "above");
+}
+function check4() {
+  const v = id => document.getElementById(id).value.trim();
+  const { x1, y1, x2, y2 } = Q, area = (x2 - x1) * (y2 - y1);
+  const ok1 = +v("a1x") === x2 && +v("a1y") === y1 && v("a1x") !== "" && v("a1y") !== "";
+  const ok2 = +v("a2x") === x1 && +v("a2y") === y2 && v("a2x") !== "" && v("a2y") !== "";
+  const ok3 = +v("a3") === area && v("a3") !== "";
+  const msg = [];
+  msg.push(ok1 ? "פינה ימנית-תחתונה ✓" : `פינה ימנית-תחתונה: היא בשורה של A (${cy("y = " + y1)}) ומתחת ל-C (${cx("x = " + x2)}).`);
+  msg.push(ok2 ? "פינה שמאלית-עליונה ✓" : `פינה שמאלית-עליונה: היא מעל A (${cx("x = " + x1)}) ובשורה של C (${cy("y = " + y2)}).`);
+  msg.push(ok3 ? "שטח ✓" : `שטח: אורך ${ltr(`${x2} − ${x1} = ${x2 - x1}`)}, רוחב ${ltr(`${y2} − ${y1} = ${y2 - y1}`)}, ואז כפל.`);
+  say4.className = "say fb " + (ok1 && ok2 && ok3 ? "ok" : "bad");
+  say4.innerHTML = (ok1 && ok2 && ok3 ? "מעולה! הכול נכון. " : "") + msg.join("<br>");
+  const g = board(s4);
+  el("rect", { x: px(x1), y: py(y2), width: (x2 - x1) * S, height: (y2 - y1) * S, fill: "var(--rect)", stroke: "var(--rect-line)", "stroke-width": 3 }, g);
+  dot(g, [x1, y1], "A", "var(--ink)", "below"); dot(g, [x2, y2], "C", "var(--ink)", "above");
+  dot(g, [x2, y1], "", "var(--ok)", "below"); dot(g, [x1, y2], "", "var(--ok)", "above");
+}
+document.getElementById("check4").onclick = check4;
+document.getElementById("new4").onclick = newQ;
+newQ();
+</script>
