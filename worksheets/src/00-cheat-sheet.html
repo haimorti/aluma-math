@@ -1,0 +1,79 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>דף סיכום — הכול על עמוד אחד</title><style>
+@page { size: A4; margin: 13mm 14mm 15mm; }
+* { box-sizing: border-box; }
+html { direction: rtl; }
+body { margin: 0; font-family: "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 11.5pt;
+       line-height: 1.5; color: #111; text-align: right; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+header { background: #1f3a8a; color: #fff; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; }
+header h1 { font-size: 17pt; margin: 0; }
+header .sub { font-size: 9.5pt; opacity: .92; margin-top: 2px; }
+.nameline { display: flex; justify-content: space-between; margin: 6px 2px 8px; font-size: 10.5pt; }
+.note { background: #eef3fb; border-right: 4px solid #1f3a8a; padding: 6px 10px; margin: 0 0 10px;
+        font-size: 10.5pt; border-radius: 3px; }
+.note p { margin: 2px 0; }
+h2 { font-size: 13pt; color: #1f3a8a; margin: 12px 0 6px; border-bottom: 1.5px solid #1f3a8a; padding-bottom: 2px; }
+.ex { display: flex; gap: 9px; margin: 0 0 13px; break-inside: avoid; }
+.numcol { flex: none; width: 36px; text-align: center; }
+.lvl { font-size: 7.5pt; line-height: 1.15; font-weight: bold; margin-top: 2px; }
+.num { margin: 1px auto 0; width: 25px; height: 25px; border-radius: 50%; background: #1f3a8a; color: #fff;
+       text-align: center; line-height: 25px; font-weight: bold; font-size: 11pt; }
+.num.star { background: #b45309; }
+.body { flex: 1; min-width: 0; }
+.lead { margin: 0 0 4px; }
+.p { margin: 3px 0; }
+.row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.row .q { flex: 1 1 250px; min-width: 0; }
+.figs { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin: 4px 0; }
+.fig { text-align: center; font-size: 10pt; break-inside: avoid; }
+.fig .cap { margin-top: 1px; font-weight: bold; }
+svg.plane { max-width: 100%; height: auto; }
+table.tbl { border-collapse: collapse; margin: 4px 0 6px; }
+table.tbl th, table.tbl td { border: 1.2px solid #1f3a8a; padding: 3px 11px; text-align: center; }
+table.tbl th { background: #dbe6fb; }
+.legend { font-size: 10.5pt; margin: 2px 0 2px; }
+.ans li { margin: 5px 0; }
+.ans ol { list-style: none; padding: 0; margin: 4px 0; }
+.small { font-size: 9.5pt; color: #444; }
+
+.grid2, .grid3, .grid4 { display: grid; gap: 7px 18px; margin: 4px 0 2px; }
+.grid2 { grid-template-columns: repeat(2, 1fr); }
+.grid3 { grid-template-columns: repeat(3, 1fr); }
+.grid4 { grid-template-columns: repeat(4, 1fr); }
+.it { white-space: nowrap; }
+.box { display: inline-block; width: 24px; height: 20px; border: 1.5px solid #1f3a8a; background: #fff;
+       vertical-align: middle; margin: 0 4px; border-radius: 2px; }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+      line-height: 1.05; font-size: .82em; margin: 0 1px; }
+.fr i { font-style: normal; border-bottom: 1.2px solid #111; padding: 0 2px; }
+.fr b { font-weight: normal; padding: 0 2px; }
+.grey { color: #666; font-size: 9.5pt; font-weight: normal; }
+.lines { display: flex; flex-direction: column; gap: 2px; margin: 4px 0; }
+.lines .fig { display: flex; align-items: center; gap: 8px; text-align: right; }
+.lines .fig .cap { margin: 0; min-width: 22px; }
+.ans li { margin: 5px 0; }
+.ans ol { list-style: none; padding: 0; margin: 4px 0; }
+.blank { display: inline-block; min-width: 42px; border-bottom: 1.4px solid #111; margin: 0 3px; height: 1em; }
+table.tbl td.l { text-align: right; }
+
+.topic { break-before: page; font-size: 10pt; line-height: 1.32; }
+.topic.first { break-before: auto; }
+.topic h2 { margin: 2px 0 4px; font-size: 13pt; }
+.card { border: 1.5px solid #1f3a8a; border-radius: 8px; padding: 4px 11px 5px; margin: 5px 0; break-inside: avoid;
+        background: #fff; }
+.card h3 { margin: 0 0 2px; font-size: 11pt; color: #1f3a8a; }
+.card.rules { background: #eef3fb; }
+.card.mistakes { background: #fff4f2; border-color: #c0392b; } .card.mistakes h3 { color: #c0392b; }
+.card.trick { background: #f1faf3; border-color: #1e8449; } .card.trick h3 { color: #1e8449; }
+.card.check { background: #fffbe6; border-color: #b58900; } .card.check h3 { color: #8a6d00; }
+.card ol, .card ul { margin: 2px 0; padding-right: 20px; } .card li { margin: 2px 0; }
+.solved { background: #fff; border: 1.2px dashed #1f3a8a; padding: 3px 9px; border-radius: 6px; margin: 4px 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+table.plan { border-collapse: collapse; width: 100%; margin: 6px 0; }
+table.plan th, table.plan td { border: 1.2px solid #1f3a8a; padding: 4px 8px; text-align: right; vertical-align: top; }
+table.plan th { background: #dbe6fb; }
+.cs h2 { font-size: 11pt; margin: 6px 0 3px; }
+.cs { font-size: 9.6pt; line-height: 1.38; }
+.cs ul { margin: 1px 0 2px; padding-right: 16px; } .cs li { margin: 1px 0; }
+.cs .two { gap: 0 14px; }
+</style></head><body><header><h1>דף סיכום — הכול על עמוד אחד</h1><div class="sub">מתמטיקה כיתה ז׳ · מבחן 2.12.2026 · לקרוא בבוקר המבחן</div></header><div class="cs"><div class="two"><div><h2>1 · מערכת צירים, שטחים וגרפים</h2><ul><li>נקודה <span class="ltr">(x, y)</span>: קודם x (ימינה/שמאלה), אחר כך y (למעלה/למטה)</li><li>צלע = <b>הפרש</b> בין שיעורים. שטח = אורך · רוחב. היקף = <span class="ltr">2·(אורך + רוחב)</span></li><li>שיעור חסר: שטח : צלע ידועה = צלע חסרה, ומוסיפים לשיעור הידוע</li><li>גרף: מה על כל ציר? יחידות? מתחיל מ-0? טענה כללית — מפריכים בדוגמה אחת</li></ul><h2>2 · מספרים מכוונים וציר המספרים</h2><ul><li>0 אינו חיובי ואינו שלילי. ימינה = גדול יותר</li><li>שני שליליים: הרחוק יותר מ-0 קטן יותר (<span class="ltr">(−9)<(−2)</span>)</li><li>נגדיים: אותו מרחק מ-0 משני צדי 0. הנגדי של 0 הוא 0</li><li>ערך מוחלט = מרחק מ-0, אינו שלילי: <span class="ltr">|−5| = |+5| = 5</span>, <span class="ltr">|0| = 0</span></li><li>טבעיים: 1, 2, 3... · שלמים: טבעיים, 0, נגדיים · קפיצה בציר = הפרש : מספר הרווחים</li></ul><h2>3 · חיבור מספרים מכוונים</h2><ul><li>חיובי — ימינה; שלילי — שמאלה (מתחילים במחובר הראשון)</li><li>אותו סימן: מחברים ערכים מוחלטים, הסימן נשמר: <span class="ltr">(−4)+(−3)=(−7)</span></li><li>סימנים שונים: מחסרים קטן מגדול, סימן ה״חזק״: <span class="ltr">(−9)+(+4)=(−5)</span></li><li>נגדיים: סכום 0 · חילוף וקיבוץ: מקבצים נגדיים · חיסור חיובי = חיבור נגדי: <span class="ltr">(+4)−(+9)=(+4)+(−9)</span></li></ul></div><div><h2>4 · הרחבת מערכת הצירים</h2><ul><li>רביעים נגד השעון: I <span class="ltr">(+,+)</span> · II <span class="ltr">(−,+)</span> · III <span class="ltr">(−,−)</span> · IV <span class="ltr">(+,−)</span></li><li>על ציר x: <span class="ltr">y=0</span> · על ציר y: <span class="ltr">x=0</span> · על ציר — אין רביע</li><li>קטע מקביל לצירים: <b>גדול פחות קטן</b>: <span class="ltr">4 − (−3) = 7</span> (או 3 + 4)</li><li>בדוק קנה מידה: אולי כל משבצת היא 5 או 10</li></ul><h2>5 · זוויות</h2><ul><li>שם זווית: האות האמצעית היא הקודקוד</li><li>חדה &lt; 90° · ישרה 90° · קהה בין 90° ל-180° · שטוחה 180°</li><li>חוצה זווית: מחלק לשתי זוויות שוות (חצי)</li><li>סכום והפרש: חלקים נסכמים; חסר — מחסרים</li><li><b>צמודות</b> (על ישר): סכום 180° · <b>קודקודיות</b> (מול זו): שוות</li><li>תמיד: חישוב + נימוק קצר</li></ul><h2>בדיקות לפני שמסיימים</h2><ul><li>סימן (+/−)? · הגיון (אורך לא שלילי)? · יחידות? · עניתי על מה ששאלו?</li><li>״הסבירי״ = משפט עם נימוק · נכון/לא נכון = דוגמה (נגדית אם שגוי)</li><li>לדלג על שאלה שנתקעת בה ולחזור</li></ul></div></div></div></body></html>

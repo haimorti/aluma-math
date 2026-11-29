@@ -181,8 +181,10 @@ header .sub { font-size: 9.5pt; opacity: .92; margin-top: 2px; }
 .note p { margin: 2px 0; }
 h2 { font-size: 13pt; color: #1f3a8a; margin: 12px 0 6px; border-bottom: 1.5px solid #1f3a8a; padding-bottom: 2px; }
 .ex { display: flex; gap: 9px; margin: 0 0 13px; break-inside: avoid; }
-.num { flex: none; width: 25px; height: 25px; border-radius: 50%; background: #1f3a8a; color: #fff;
-       text-align: center; line-height: 25px; font-weight: bold; font-size: 11pt; margin-top: 1px; }
+.numcol { flex: none; width: 36px; text-align: center; }
+.lvl { font-size: 7.5pt; line-height: 1.15; font-weight: bold; margin-top: 2px; }
+.num { margin: 1px auto 0; width: 25px; height: 25px; border-radius: 50%; background: #1f3a8a; color: #fff;
+       text-align: center; line-height: 25px; font-weight: bold; font-size: 11pt; }
 .num.star { background: #b45309; }
 .body { flex: 1; min-width: 0; }
 .lead { margin: 0 0 4px; }
@@ -213,11 +215,26 @@ def parts(items, start=0):
     return "".join(f'<div class="p"><b>{HE[start+i]}.</b> {t}</div>' for i, t in enumerate(items))
 
 
-def ex(n, lead, body, star=False):
+LEVELS = {}          # מספר תרגיל -> 1/2/3; כל בונה דף קובע אותו לפני הבנייה
+LV = {1: ("★", "בסיס", "#2e7d32"), 2: ("★★", "בינוני", "#b45309"), 3: ("★★★", "אתגר", "#b91c1c")}
+LEGEND = ('<div class="legend"><b>רמות קושי:</b> '
+          '<span style="color:#2e7d32">★ בסיס</span> — חובה לדעת; '
+          '<span style="color:#b45309">★★ בינוני</span> — כמה שלבים; '
+          '<span style="color:#b91c1c">★★★ אתגר</span> — הסבר, דוגמה נגדית או כמה תנאים. '
+          'מתחילים מ-★ ורק אחר כך עוברים הלאה.</div>')
+
+
+def ex(n, lead, body, star=False, level=None):
+    level = level or LEVELS.get(n)
     cls = "num star" if star else "num"
     num = f"{n}" + ("*" if star else "")
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
-    return f'<section class="ex"><div class="{cls}">{num}</div><div class="body">{lead_html}{body}</div></section>'
+    badge = ""
+    if level:
+        stars, name, col = LV[level]
+        badge = f'<div class="lvl" style="color:{col}">{stars}<br>{name}</div>'
+    return (f'<section class="ex"><div class="numcol"><div class="{cls}">{num}</div>{badge}</div>'
+            f'<div class="body">{lead_html}{body}</div></section>')
 
 
 def fig(svg, cap=""):
@@ -236,6 +253,8 @@ SUB = "הכנה למבחן במתמטיקה · כיתה ז׳ · ספר: בכיו
 
 # ---------------------------------------------------------------- דף 1א
 def build_a():
+    LEVELS.clear()
+    LEVELS.update({1: 1, 2: 2, 3: 2, 4: 2, 5: 3})
     sq = plane(0, 7, 0, 5, 26, 26, range(1, 8), range(1, 6), zero=True,
                polys=[([(2, 1), (5, 1), (5, 4), (2, 4)], "#cfe3f7", BLUE)])
     rc = plane(0, 8, 0, 6, 26, 26, range(1, 9), range(1, 7), zero=True,
@@ -274,7 +293,7 @@ def build_a():
                f"של הריבוע, והקודקוד {L('C')} הוא הקודקוד הנגדי לו (הימני-העליון).",
             parts([f"הציעו שתי אפשרויות לשיעורי הנקודה {L('C')}, כך ששטח הריבוע יהיה גדול מ-10 וקטן מ-30. "
                    "לכל אפשרות כתבו גם את שטח הריבוע."]), star=True)
-    note = ('<div class="note"><p><b>תזכורת:</b> שטח מלבן = אורך · רוחב; היקף מלבן = סכום ארבע הצלעות. '
+    note = (LEGEND + '<div class="note"><p><b>תזכורת:</b> שטח מלבן = אורך · רוחב; היקף מלבן = סכום ארבע הצלעות. '
             'בריבוע כל ארבע הצלעות שוות, ולכן שטח ריבוע = צלע · צלע.</p>'
             '<p>פותרים במחברת ומציגים את דרך הפתרון (גם בדוגמת המבחן של ארכימדס מבקשים להציג דרך); '
             'בשרטוטים שבדף אפשר לסמן ולכתוב ישירות.</p></div>')
@@ -289,6 +308,8 @@ def days_labels():
 
 
 def build_b():
+    LEVELS.clear()
+    LEVELS.update({6: 1, 7: 2, 8: 2, 9: 2, 10: 1})
     dl = days_labels()
     # 6
     g6 = plane(0, 6, 0, 30, 46, 7.5, range(1, 6), range(0, 31, 5), xlabels=dl,
@@ -357,7 +378,7 @@ def build_b():
                  "כמה תלמידים השתתפו בסך הכול בחוג ציור במהלך חמשת הימים?",
                  "באיזה יום ההפרש בין מספר המשתתפים בשני החוגים הוא הגדול ביותר? מהו ההפרש?",
              ]) + "</div>" + fig(g10) + "</div>")
-    note = ('<div class="note"><p><b>תזכורת:</b> כל נקודה בגרף מייצגת שני נתונים — שיעור ה-'
+    note = (LEGEND + '<div class="note"><p><b>תזכורת:</b> כל נקודה בגרף מייצגת שני נתונים — שיעור ה-'
             f'{L("x")} ושיעור ה-{L("y")}. לפני כל שאלה בודקים מה מייצג כל ציר, ואילו יחידות מופיעות עליו. '
             f'ציר שאינו מתחיל מ-0 מופיע כשכל הערכים רחוקים מ-0.</p>'
             '<p>פותרים במחברת ומציגים את דרך הפתרון; במערכות הצירים הריקות אפשר לסמן ישירות על הדף.</p></div>')
