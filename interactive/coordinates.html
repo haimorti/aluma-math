@@ -27,6 +27,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 .xc { color: var(--x); font-weight: 700; } .yc { color: var(--y); font-weight: 700; }
+.xc, .yc { direction: ltr; unicode-bidi: isolate; }
 h1 { font-family: var(--display); font-size: 1.9rem; margin: 0; text-wrap: balance; }
 h2 { font-family: var(--display); font-size: 1.3rem; margin: 0; text-wrap: balance; }
 .rule { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
@@ -95,6 +96,18 @@ input[type=range] { width: 200px; max-width: 100%; accent-color: var(--y); }
     </div>
     <div class="svgbox"><svg class="plane" id="s2" viewBox="0 0 520 380" role="img" aria-label="מלבן במערכת צירים שאפשר להזיז למעלה ולמטה"></svg></div>
     <div class="say" id="say2"></div>
+  </section>
+
+  <section class="card" id="c2b">
+    <span class="step-no">תחנה 2ב</span>
+    <h2>המלבן לא צמוד לציר ה-y</h2>
+    <div class="controls">
+      <label for="shift">כמה צעדים ימינה נמצאת הצלע השמאלית:</label>
+      <input type="range" id="shift" min="0" max="4" step="1" value="2" style="accent-color: var(--x)">
+      <span class="xc ltr" id="shiftv">x = 2</span>
+    </div>
+    <div class="svgbox"><svg class="plane" id="s2b" viewBox="0 0 520 380" role="img" aria-label="מלבן במערכת צירים שאפשר להזיז ימינה ושמאלה"></svg></div>
+    <div class="say" id="say2b"></div>
   </section>
 
   <section class="card" id="c3">
@@ -260,6 +273,44 @@ async function move2(to) {
 }
 lift.addEventListener("input", () => move2(+lift.value));
 draw2(1, true); move2(1);
+
+/* ---------------- תחנה 2ב: מלבן שזז ימינה ושמאלה ---------------- */
+const s2b = document.getElementById("s2b"), say2b = document.getElementById("say2b"), shift = document.getElementById("shift");
+let L2b = board(s2b), aNow = 2;
+function draw2b(a, final) {
+  L2b.remove(); L2b = el("g", {}, s2b);
+  const w = 5, y1 = 2, y2 = 5;
+  el("rect", { x: px(a), y: py(y2), width: w * S, height: (y2 - y1) * S, fill: "var(--rect)", stroke: "var(--rect-line)", "stroke-width": 3 }, L2b);
+  el("line", { x1: px(a), y1: py(y1), x2: px(a), y2: py(y2), stroke: "var(--x)", "stroke-width": 6, "stroke-linecap": "round" }, L2b);
+  if (a > 0.02) {
+    el("rect", { x: px(0), y: py(y2), width: a * S, height: (y2 - y1) * S, fill: "var(--x-soft)", opacity: .9 }, L2b);
+    const by = py(y2) - 24;
+    el("line", { x1: px(0), y1: by, x2: px(a), y2: by, stroke: "var(--x)", "stroke-width": 3 }, L2b);
+    el("line", { x1: px(0), y1: by - 7, x2: px(0), y2: by + 7, stroke: "var(--x)", "stroke-width": 3 }, L2b);
+    el("line", { x1: px(a), y1: by - 7, x2: px(a), y2: by + 7, stroke: "var(--x)", "stroke-width": 3 }, L2b);
+    if (final) txt(L2b, px(a / 2), by - 12, `${a} ימינה`, { fill: "var(--x)", "font-weight": 700 });
+  }
+  for (const [x, y] of [[a, y1], [a, y2], [a + w, y1], [a + w, y2]]) el("circle", { cx: px(x), cy: py(y), r: 6, fill: "var(--ink)" }, L2b);
+  if (final) {
+    coordLabel(L2b, px(a) + 8, py(y1) + 26, a, y1, "", "start");
+    coordLabel(L2b, px(a) + 8, py(y2) + 26, a, y2, "", "start");
+    coordLabel(L2b, px(a + w) - 8, py(y1) + 26, a + w, y1, "", "end");
+    coordLabel(L2b, px(a + w) - 8, py(y2) + 26, a + w, y2, "", "end");
+  }
+}
+async function move2b(to) {
+  const from = aNow; aNow = to;
+  document.getElementById("shiftv").textContent = "x = " + to;
+  await tween(450, t => draw2b(from + (to - from) * ease(t), false));
+  draw2b(to, true);
+  say2b.innerHTML = to === 0
+    ? `עכשיו הצלע השמאלית <b>באמת</b> על ציר ה-y, ולכן לשתי הפינות השמאליות ${cx("x = 0")}: ${pt(0, 2)} ו-${pt(0, 5)}.`
+    : `הצלע השמאלית (בכחול) נמצאת <b>${to} ${to === 1 ? "צעד" : "צעדים"} ימינה</b> מציר ה-y. המלבן לא נוגע בציר. ` +
+      `לכל הנקודות על הצלע השמאלית אותו מרחק ימינה, ולכן אותו ${cx("x = " + to)}: ${pt(to, 2)} ו-${pt(to, 5)}. ` +
+      `והצלע הימנית? ${cx(to + " + 5 = " + (to + 5))}.`;
+}
+shift.addEventListener("input", () => move2b(+shift.value));
+draw2b(2, true); move2b(2);
 
 /* ---------------- תחנה 3: שאלה 2 צעד אחר צעד ---------------- */
 const s3 = document.getElementById("s3"), say3 = document.getElementById("say3");
