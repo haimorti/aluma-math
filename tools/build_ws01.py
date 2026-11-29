@@ -166,12 +166,18 @@ def lshape():
 
 # ---------------------------------------------------------------- HTML
 CSS = """
-@page { size: A4; margin: 13mm 14mm 15mm; }
+@page { size: A4; margin: 13mm 14mm 17mm; }
 * { box-sizing: border-box; }
 html { direction: rtl; }
 body { margin: 0; font-family: "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 11.5pt;
        line-height: 1.5; color: #111; text-align: right; }
 .ltr { direction: ltr; unicode-bidi: isolate; }
+.topics { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 0 0 6px; font-size: 8.6pt; }
+.topics .tl { color: #555; margin-left: 4px; }
+.chip { border: 1px solid #b8c4e0; border-radius: 10px; padding: 1px 8px; color: #6b7280; background: #f8fafc; }
+.chip.on { background: #1f3a8a; color: #fff; border-color: #1f3a8a; }
+.runfoot { position: fixed; bottom: -11mm; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: #1f3a8a;
+           border-top: 1px solid #c7d2ea; padding-top: 2px; }
 header { background: #1f3a8a; color: #fff; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; }
 header h1 { font-size: 17pt; margin: 0; }
 header .sub { font-size: 9.5pt; opacity: .92; margin-top: 2px; }
@@ -179,7 +185,7 @@ header .sub { font-size: 9.5pt; opacity: .92; margin-top: 2px; }
 .note { background: #eef3fb; border-right: 4px solid #1f3a8a; padding: 6px 10px; margin: 0 0 10px;
         font-size: 10.5pt; border-radius: 3px; }
 .note p { margin: 2px 0; }
-h2 { font-size: 13pt; color: #1f3a8a; margin: 12px 0 6px; border-bottom: 1.5px solid #1f3a8a; padding-bottom: 2px; }
+h2 { break-after: avoid; font-size: 13pt; color: #1f3a8a; margin: 12px 0 6px; border-bottom: 1.5px solid #1f3a8a; padding-bottom: 2px; }
 .ex { display: flex; gap: 9px; margin: 0 0 13px; break-inside: avoid; }
 .numcol { flex: none; width: 36px; text-align: center; }
 .lvl { font-size: 7.5pt; line-height: 1.15; font-weight: bold; margin-top: 2px; }
@@ -242,10 +248,31 @@ def fig(svg, cap=""):
     return f'<div class="fig">{svg}{c}</div>'
 
 
-def page(title, sub, inner):
+TOPICS = {1: ("מערכת צירים וגרפים", "עמ׳ 26–34"), 2: ("מספרים מכוונים וציר המספרים", "עמ׳ 39–58"),
+          3: ("חיבור מספרים מכוונים", "עמ׳ 62–82"), 4: ("הרחבת מערכת הצירים", "עמ׳ 102–109"),
+          5: ("זוויות", "עמ׳ 185–251")}
+CUR_TOPIC = []      # מספרי הנושאים של הדף הנוכחי; כל בונה קובע לפני הבנייה
+
+
+def topic_strip(cur):
+    chips = "".join(
+        f'<span class="chip{" on" if n in cur else ""}"><b>נושא {n}</b> · {t}</span>' for n, (t, _) in TOPICS.items())
+    return f'<div class="topics"><span class="tl">חמשת הנושאים למבחן:</span>{chips}</div>'
+
+
+def topic_footer(cur):
+    if not cur:
+        return ""
+    t = " + ".join(f"נושא {n}: {TOPICS[n][0]} ({TOPICS[n][1]})" for n in cur)
+    return f'<meta name="runfoot" content="את פותרת עכשיו: {t}">'
+
+
+def page(title, sub, inner, topics=None):
+    cur = list(CUR_TOPIC if topics is None else topics)
+    strip = topic_strip(cur) if cur else ""
     return (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{title}</title>'
-            f'<style>{CSS}</style></head><body>'
-            f'<header><h1>{title}</h1><div class="sub">{sub}</div></header>{inner}</body></html>')
+            f'{topic_footer(cur)}<style>{CSS}</style></head><body>'
+            f'<header><h1>{title}</h1><div class="sub">{sub}</div></header>{strip}{inner}</body></html>')
 
 
 NAMELINE = '<div class="nameline"><span>שם: ______________________</span><span>תאריך: ______________</span></div>'
@@ -435,6 +462,7 @@ def build_answers():
 
 
 def main():
+    CUR_TOPIC[:] = [1]
     SRC.mkdir(parents=True, exist_ok=True)
     jobs = [("01a-areas", build_a()), ("01b-graphs", build_b()), ("01-answers", build_answers())]
     for name, html in jobs:

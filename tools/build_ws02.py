@@ -253,6 +253,7 @@ def build_answers():
 
 
 def main():
+    w1.CUR_TOPIC[:] = [2]
     SRC.mkdir(parents=True, exist_ok=True)
     for name, html in (("02-directed-numbers", build_ws()), ("02-answers", build_answers())):
         (SRC / f"{name}.html").write_text(html, encoding="utf-8")

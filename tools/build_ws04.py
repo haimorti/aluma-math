@@ -148,6 +148,7 @@ def build_answers():
 
 
 def main():
+    w1.CUR_TOPIC[:] = [4]
     build("04-extended-coordinates", build_ws())
     build("04-answers", build_answers())
 

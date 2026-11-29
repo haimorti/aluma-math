@@ -202,6 +202,7 @@ def build_answers():
 
 
 def main():
+    w1.CUR_TOPIC[:] = [2]
     build("02b-rational-abs", build_ws())
     build("02b-answers", build_answers())
 

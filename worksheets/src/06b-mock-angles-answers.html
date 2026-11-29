@@ -1,0 +1,64 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>פתרונות ומחוון — מבחן דמה ב׳ (זוויות)</title><meta name="runfoot" content="את פותרת עכשיו: נושא 5: זוויות (עמ׳ 185–251)"><style>
+@page { size: A4; margin: 13mm 14mm 17mm; }
+* { box-sizing: border-box; }
+html { direction: rtl; }
+body { margin: 0; font-family: "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 11.5pt;
+       line-height: 1.5; color: #111; text-align: right; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.topics { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 0 0 6px; font-size: 8.6pt; }
+.topics .tl { color: #555; margin-left: 4px; }
+.chip { border: 1px solid #b8c4e0; border-radius: 10px; padding: 1px 8px; color: #6b7280; background: #f8fafc; }
+.chip.on { background: #1f3a8a; color: #fff; border-color: #1f3a8a; }
+.runfoot { position: fixed; bottom: -11mm; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: #1f3a8a;
+           border-top: 1px solid #c7d2ea; padding-top: 2px; }
+header { background: #1f3a8a; color: #fff; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; }
+header h1 { font-size: 17pt; margin: 0; }
+header .sub { font-size: 9.5pt; opacity: .92; margin-top: 2px; }
+.nameline { display: flex; justify-content: space-between; margin: 6px 2px 8px; font-size: 10.5pt; }
+.note { background: #eef3fb; border-right: 4px solid #1f3a8a; padding: 6px 10px; margin: 0 0 10px;
+        font-size: 10.5pt; border-radius: 3px; }
+.note p { margin: 2px 0; }
+h2 { break-after: avoid; font-size: 13pt; color: #1f3a8a; margin: 12px 0 6px; border-bottom: 1.5px solid #1f3a8a; padding-bottom: 2px; }
+.ex { display: flex; gap: 9px; margin: 0 0 13px; break-inside: avoid; }
+.numcol { flex: none; width: 36px; text-align: center; }
+.lvl { font-size: 7.5pt; line-height: 1.15; font-weight: bold; margin-top: 2px; }
+.num { margin: 1px auto 0; width: 25px; height: 25px; border-radius: 50%; background: #1f3a8a; color: #fff;
+       text-align: center; line-height: 25px; font-weight: bold; font-size: 11pt; }
+.num.star { background: #b45309; }
+.body { flex: 1; min-width: 0; }
+.lead { margin: 0 0 4px; }
+.p { margin: 3px 0; }
+.row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.row .q { flex: 1 1 250px; min-width: 0; }
+.figs { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin: 4px 0; }
+.fig { text-align: center; font-size: 10pt; break-inside: avoid; }
+.fig .cap { margin-top: 1px; font-weight: bold; }
+svg.plane { max-width: 100%; height: auto; }
+table.tbl { border-collapse: collapse; margin: 4px 0 6px; }
+table.tbl th, table.tbl td { border: 1.2px solid #1f3a8a; padding: 3px 11px; text-align: center; }
+table.tbl th { background: #dbe6fb; }
+.legend { font-size: 10.5pt; margin: 2px 0 2px; }
+.ans li { margin: 5px 0; }
+.ans ol { list-style: none; padding: 0; margin: 4px 0; }
+.small { font-size: 9.5pt; color: #444; }
+
+.grid2, .grid3, .grid4 { display: grid; gap: 7px 18px; margin: 4px 0 2px; }
+.grid2 { grid-template-columns: repeat(2, 1fr); }
+.grid3 { grid-template-columns: repeat(3, 1fr); }
+.grid4 { grid-template-columns: repeat(4, 1fr); }
+.it { white-space: nowrap; }
+.box { display: inline-block; width: 24px; height: 20px; border: 1.5px solid #1f3a8a; background: #fff;
+       vertical-align: middle; margin: 0 4px; border-radius: 2px; }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+      line-height: 1.05; font-size: .82em; margin: 0 1px; }
+.fr i { font-style: normal; border-bottom: 1.2px solid #111; padding: 0 2px; }
+.fr b { font-weight: normal; padding: 0 2px; }
+.grey { color: #666; font-size: 9.5pt; font-weight: normal; }
+.lines { display: flex; flex-direction: column; gap: 2px; margin: 4px 0; }
+.lines .fig { display: flex; align-items: center; gap: 8px; text-align: right; }
+.lines .fig .cap { margin: 0; min-width: 22px; }
+.ans li { margin: 5px 0; }
+.ans ol { list-style: none; padding: 0; margin: 4px 0; }
+.blank { display: inline-block; min-width: 42px; border-bottom: 1.4px solid #111; margin: 0 3px; height: 1em; }
+table.tbl td.l { text-align: right; }
+</style></head><body><header><h1>פתרונות ומחוון — מבחן דמה ב׳ (זוויות)</h1><div class="sub">לבדיקה אחרי הפתרון</div></header><div class="topics"><span class="tl">חמשת הנושאים למבחן:</span><span class="chip"><b>נושא 1</b> · מערכת צירים וגרפים</span><span class="chip"><b>נושא 2</b> · מספרים מכוונים וציר המספרים</span><span class="chip"><b>נושא 3</b> · חיבור מספרים מכוונים</span><span class="chip"><b>נושא 4</b> · הרחבת מערכת הצירים</span><span class="chip on"><b>נושא 5</b> · זוויות</span></div><div class='ans'><ol><li><b>1.</b> א. <span class="ltr">∢ABD, ∢DBC, ∢ABC</span> (4). ב. בקודקוד B יש שלוש זוויות (2). ג. <span class="ltr">∢ABD + ∢DBC = ∢ABC</span> (2).</li><li><b>2.</b> א. 25° חדה ; ב. 90° ישרה ; ג. 170° קהה ; ד. 180° שטוחה ; ה. 60° חדה ; ו. 120° קהה ; ז. 91° קהה ; ח. 89° חדה</li><li><b>3.</b> א. <span class="ltr">110° : 2 = 55°</span> (3). ב. לא: חצי מ-80° הוא 40°, לא 45° (3). ג. שתי זוויות ישרות (90°) (2).</li><li><b>4.</b> <span class="ltr">∢AOC = 70°</span>, <span class="ltr">∢BOD = 95°</span>, <span class="ltr">∢AOD = 120°</span>; בשעה 2:00 — <span class="ltr">2 · 30° = 60°</span> (2 לכל סעיף).</li><li><b>5.</b> <span class="ltr">α = 180° − 125° = 55°</span> (צמודות); <span class="ltr">β = α = 55°</span> (קודקודיות); <span class="ltr">δ = 125°</span> (קודקודית ל-125°).</li><li><b>6*.</b> א. 110° ו-70°: <span class="ltr">(180° − 40°) : 2 = 70°</span>, <span class="ltr">70° + 40° = 110°</span> (5). ב. לא נכון: סכום צמודות הוא 180°, וסכום של שתי זוויות חדות קטן מ-180° (5).</li></ol></div><div class="figs"><div class="fig"><svg class="plane" xmlns="http://www.w3.org/2000/svg" width="300" height="230" viewBox="0 0 300 230" style="direction:ltr;width:210px;height:auto" font-family="Liberation Sans, DejaVu Sans, sans-serif"><path d="M186.0,118.0 A36,36 0 0,0 170.6,88.5" fill="none" stroke="#1f4fbf" stroke-width="2"/><text x="197.0" y="98.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4fbf">55°</text><path d="M167.2,93.4 A30,30 0 0,0 120.0,118.0" fill="none" stroke="#c0392b" stroke-width="2"/><text x="128.3" y="80.8" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">125°</text><path d="M114.0,118.0 A36,36 0 0,0 129.4,147.5" fill="none" stroke="#1f4fbf" stroke-width="2"/><text x="103.0" y="147.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4fbf">55°</text><path d="M132.8,142.6 A30,30 0 0,0 180.0,118.0" fill="none" stroke="#c0392b" stroke-width="2"/><text x="171.7" y="164.2" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">125°</text><line x1="150" y1="118" x2="255.0" y2="118.0" stroke="#222" stroke-width="2.2"/><line x1="150" y1="118" x2="210.2" y2="32.0" stroke="#222" stroke-width="2.2"/><line x1="150" y1="118" x2="45.0" y2="118.0" stroke="#222" stroke-width="2.2"/><line x1="150" y1="118" x2="89.8" y2="204.0" stroke="#222" stroke-width="2.2"/><circle cx="150" cy="118" r="3.4" fill="#222"/></svg><div class="cap">תשובה 5</div></div></div><h2>מחוון</h2><table class="tbl" style="width:100%"><tr><th>שאלה</th><th>חלק בנושא</th><th>רמה</th><th>נק׳</th><th>הציון שלי</th></tr><tr><td>1</td><td class='l'>א׳ מבוא וסימון</td><td>★</td><td>8</td><td>&nbsp;</td></tr><tr><td>2</td><td class='l'>ב׳ השוואה וסוגי זוויות</td><td>★</td><td>8</td><td>&nbsp;</td></tr><tr><td>3</td><td class='l'>ג׳ חוצה זווית</td><td>★★</td><td>8</td><td>&nbsp;</td></tr><tr><td>4</td><td class='l'>ד׳ סכום והפרש</td><td>★★</td><td>8</td><td>&nbsp;</td></tr><tr><td>5</td><td class='l'>ו׳ קודקודיות וצמודות</td><td>★</td><td>8</td><td>&nbsp;</td></tr><tr><td>6</td><td class='l'>ה׳ צמודות (אתגר)</td><td>★★★</td><td>10</td><td>&nbsp;</td></tr><tr><td colspan="3"><b>סה״כ</b></td><td><b>50</b></td><td>&nbsp;</td></tr></table><div class="note"><p>שאלה שנכשלה ← חוזרים לאותו חלק (א׳–ו׳) בדף עבודה 5 ובמדריך.</p></div></body></html>

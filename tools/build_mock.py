@@ -6,7 +6,11 @@ from fractions import Fraction as F
 
 from svgkit import BLUE, HEB, L, NAMELINE, _cs, build, fig, grid, numline, parts, plane4, txt, w1
 
-ex = w1.ex
+TOPNUM = {1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 3, 7: 3, 8: 2, 9: 4, 10: 4, 11: 2, 12: 2, 13: 4, 14: 2}
+
+
+def ex(n, lead, body, star=False):
+    return w1.ex(n, f'<span class="grey">[נושא {TOPNUM[n]}]</span> ' + lead, body, star)
 T = lambda v, m="int": txt(v, m)
 BOX = '<span class="box"></span>'
 PT = lambda n: f'<span class="grey">({n} נק׳)</span> '
@@ -134,7 +138,7 @@ def build_test():
             '<div class="note"><p><b>מבחן דמה</b> · 100 נקודות · זמן מומלץ: <b>60 דקות</b>. '
             'פותרות ללא עזרה וללא דפי הסיכום, עם שעון. מציגות דרך פתרון ומנמקות איפה שמבקשים.</p></div>')
     inner = head + "".join(q[i] for i in range(1, 15))
-    return w1.page("מבחן דמה — מתמטיקה כיתה ז׳", "ארבעה נושאים (לפי העמודים שצולמו) · לא לפתוח את דף התשובות לפני הסיום", inner)
+    return w1.page("מבחן דמה א׳ — נושאים 1–4", "ארבעה נושאים (לפי העמודים שצולמו) · לא לפתוח את דף התשובות לפני הסיום", inner)
 
 
 # ---------------------------------------------------------------- פתרונות ומחוון
@@ -184,11 +188,12 @@ def build_answers_page():
              '<li>★ טוב אבל ★★ נמוך: חוזרים על התרגילים הרב-שלביים (בעיות מילוליות, שיעור חסר, נימוקים).</li>'
              '<li>★★★ לא הצליח? זה בסדר. כדאי רק לקרוא את הפתרון ולהבין את הדוגמה הנגדית או את הרעיון.</li>'
              '<li>כל טעות נרשמת במחברת הטעויות: השאלה · מה טעיתי · הכלל הנכון.</li></ul></div>')
-    return w1.page("פתרונות ומחוון — מבחן דמה", "להורה / לבדיקה אחרי הפתרון",
+    return w1.page("פתרונות ומחוון — מבחן דמה א׳", "להורה / לבדיקה אחרי הפתרון",
                    "".join(A) + table + guide)
 
 
 def main():
+    w1.CUR_TOPIC[:] = [1, 2, 3, 4]
     build("06-mock-test", build_test())
     build("06-mock-answers", build_answers_page())
 

@@ -220,6 +220,7 @@ def build_answers():
 
 
 def main():
+    w1.CUR_TOPIC[:] = [3]
     build("03-addition", build_ws())
     build("03-answers", build_answers())
 
