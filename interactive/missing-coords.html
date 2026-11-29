@@ -1,0 +1,266 @@
+<title>השלמת שיעורים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* פריסה: שאלה אחת על המסך, שרטוט מעל ושדות מתחת; פס התקדמות של 10 שאלות מלמעלה.
+   קוד צבע כמו בעמוד "צעדים במערכת הצירים": x כחול, y כתום. */
+:root {
+  --bg: #f6f7fb; --card: #ffffff; --ink: #1c2233; --muted: #5d6478; --line: #dde1ec; --grid: #e6e9f2;
+  --x: #1d5fe0; --x-soft: #dbe6fd; --y: #e8590c; --y-soft: #fde5d4; --rect: #fff2b3; --rect-line: #b88a00;
+  --ok: #15803d; --ok-soft: #dcfce7; --bad: #c2410c; --bad-soft: #ffedd5; --btn: #1c2233; --btn-ink: #ffffff; --q: #7c3aed;
+  --display: "Rubik", "Heebo", "Arial Hebrew", sans-serif; --body: "Heebo", "Arial Hebrew", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151d; --card: #1b1f2a; --ink: #eef0f6; --muted: #a3a9ba; --line: #2e3443; --grid: #283041;
+  --x: #6c9cff; --x-soft: #1f2d4d; --y: #ff9354; --y-soft: #43281a; --rect: #4a3f12; --rect-line: #e2b93b;
+  --ok: #4ade80; --ok-soft: #14321f; --bad: #fb923c; --bad-soft: #3b2413; --btn: #eef0f6; --btn-ink: #12151d; --q: #c4a5ff;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12151d; --card: #1b1f2a; --ink: #eef0f6; --muted: #a3a9ba; --line: #2e3443; --grid: #283041;
+  --x: #6c9cff; --x-soft: #1f2d4d; --y: #ff9354; --y-soft: #43281a; --rect: #4a3f12; --rect-line: #e2b93b;
+  --ok: #4ade80; --ok-soft: #14321f; --bad: #fb923c; --bad-soft: #3b2413; --btn: #eef0f6; --btn-ink: #12151d; --q: #c4a5ff;
+  color-scheme: dark; }
+html { direction: rtl; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px; }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+h1 { font-family: var(--display); font-size: 1.8rem; margin: 0; text-wrap: balance; }
+.tip { color: var(--muted); margin: 0; }
+.ltr, .xc, .yc { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+.ltr { display: inline-block; }
+.xc { color: var(--x); font-weight: 700; } .yc { color: var(--y); font-weight: 700; }
+.prog { display: flex; gap: 6px; flex-wrap: wrap; }
+.prog button { width: 34px; height: 34px; padding: 0; border-radius: 50%; font-size: .95rem; background: var(--card);
+  color: var(--ink); border: 1.5px solid var(--line); }
+.prog button.cur { border-color: var(--ink); border-width: 2.5px; }
+.prog button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.prog button.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex;
+  flex-direction: column; gap: 12px; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qno { font-family: var(--display); font-size: 1.15rem; }
+.lvl { font-weight: 700; font-size: .95rem; }
+.lvl.l1 { color: #2e7d32; } .lvl.l2 { color: #b45309; } .lvl.l3 { color: #b91c1c; }
+:root[data-theme="dark"] .lvl.l1, :root:not([data-theme="light"]) .lvl.l1 { }
+.ask { font-size: 1.05rem; }
+svg.plane { width: 100%; max-width: 540px; height: auto; display: block; margin: 0 auto; direction: ltr; }
+.answers { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.answers label { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+.answers .pair { direction: ltr; display: inline-flex; align-items: center; gap: 4px; font-family: var(--display); font-size: 1.2rem; }
+.answers input { width: 3.1em; font: inherit; font-family: var(--display); font-size: 1.15rem; text-align: center; padding: 4px;
+  border-radius: 8px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+.answers input.ix { border-color: var(--x); } .answers input.iy { border-color: var(--y); }
+.answers input.good { background: var(--ok-soft); } .answers input.wrong { background: var(--bad-soft); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; }
+button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 8px 16px; cursor: pointer;
+  background: var(--btn); color: var(--btn-ink); }
+button.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--x); outline-offset: 2px; }
+.fb { border-radius: 10px; padding: 10px 14px; background: var(--bg); min-height: 2.6em; }
+.fb.ok { background: var(--ok-soft); } .fb.bad { background: var(--bad-soft); }
+.fb b.t { font-family: var(--display); }
+.done { text-align: center; }
+.done .big { font-family: var(--display); font-size: 2.6rem; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>השלמת שיעורים</h1>
+    <p class="tip">10 שאלות, מהקל לקשה. בכל שאלה חסר שיעור <span class="xc">x</span> (ימינה) או <span class="yc">y</span> (למעלה), או שניהם.
+      כל המלבנים צלעותיהם מקבילות לצירים.</p>
+  </header>
+  <nav class="prog" id="prog" aria-label="התקדמות"></nav>
+  <section class="card" id="card">
+    <div class="head"><span class="qno" id="qno"></span><span class="lvl" id="lvl"></span></div>
+    <div class="ask" id="ask"></div>
+    <svg class="plane" id="svg" viewBox="0 0 520 380" role="img" aria-label="שרטוט השאלה"></svg>
+    <div class="answers" id="answers"></div>
+    <div class="controls">
+      <button id="check">בדיקה</button>
+      <button class="ghost" id="hint">רמז</button>
+      <button class="ghost" id="show">הראי פתרון</button>
+      <button class="ghost" id="next">לשאלה הבאה ←</button>
+    </div>
+    <div class="fb" id="fb">כתבי את המספרים החסרים ולחצי ״בדיקה״.</div>
+  </section>
+  <section class="card done" id="done" hidden>
+    <div class="big" id="score"></div>
+    <p id="verdict"></p>
+    <div class="controls" style="justify-content:center"><button id="again">סט חדש של 10 שאלות</button></div>
+  </section>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg", S = 44, X0 = 44, Y0 = 336, XMAX = 10, YMAX = 7;
+const px = x => X0 + x * S, py = y => Y0 - y * S;
+function el(tag, a, p) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function txt(p, x, y, s, a = {}) { const t = el("text", Object.assign({ x, y, "text-anchor": "middle", "font-family": "Heebo, Arial, sans-serif", "font-size": 15, fill: "var(--ink)" }, a), p); t.textContent = s; return t; }
+function label(p, x, y, X, Y, name, anchor) {
+  const t = el("text", { x, y, "text-anchor": anchor, "font-family": "Rubik, Heebo, sans-serif", "font-size": 17, "font-weight": 700, fill: "var(--ink)" }, p);
+  const part = (s, c) => { const sp = el("tspan", c ? { fill: c } : {}, t); sp.textContent = s; };
+  part(name + "("); part(X === null ? "?" : String(X), X === null ? "var(--q)" : "var(--x)");
+  part(", "); part(Y === null ? "?" : String(Y), Y === null ? "var(--q)" : "var(--y)"); part(")");
+}
+function board(svg) {
+  svg.innerHTML = ""; const g = el("g", {}, svg);
+  for (let i = 0; i <= XMAX; i++) el("line", { x1: px(i), y1: py(0), x2: px(i), y2: py(YMAX), stroke: "var(--grid)", "stroke-width": 1.2 }, g);
+  for (let j = 0; j <= YMAX; j++) el("line", { x1: px(0), y1: py(j), x2: px(XMAX), y2: py(j), stroke: "var(--grid)", "stroke-width": 1.2 }, g);
+  el("line", { x1: px(0), y1: py(0), x2: px(XMAX) + 18, y2: py(0), stroke: "var(--x)", "stroke-width": 2.6 }, g);
+  el("polygon", { points: `${px(XMAX) + 26},${py(0)} ${px(XMAX) + 14},${py(0) - 6} ${px(XMAX) + 14},${py(0) + 6}`, fill: "var(--x)" }, g);
+  el("line", { x1: px(0), y1: py(0), x2: px(0), y2: py(YMAX) - 18, stroke: "var(--y)", "stroke-width": 2.6 }, g);
+  el("polygon", { points: `${px(0)},${py(YMAX) - 26} ${px(0) - 6},${py(YMAX) - 14} ${px(0) + 6},${py(YMAX) - 14}`, fill: "var(--y)" }, g);
+  txt(g, px(XMAX) + 22, py(0) + 22, "x", { fill: "var(--x)", "font-size": 18, "font-weight": 700, "font-style": "italic" });
+  txt(g, px(0) - 18, py(YMAX) - 16, "y", { fill: "var(--y)", "font-size": 18, "font-weight": 700, "font-style": "italic" });
+  for (let i = 1; i <= XMAX; i++) txt(g, px(i), py(0) + 21, i, { fill: "var(--x)", "font-size": 13 });
+  for (let j = 1; j <= YMAX; j++) txt(g, px(0) - 15, py(j) + 5, j, { fill: "var(--y)", "font-size": 13 });
+  txt(g, px(0) - 13, py(0) + 20, "0", { "font-size": 13 });
+  return el("g", {}, svg);
+}
+const ltr = s => `<span class="ltr">${s}</span>`, cx = n => `<span class="xc">${n}</span>`, cy = n => `<span class="yc">${n}</span>`;
+const pt = (X, Y, n = "") => ltr(`${n}(${X === null ? "<b style='color:var(--q)'>?</b>" : cx(X)}, ${Y === null ? "<b style='color:var(--q)'>?</b>" : cy(Y)})`);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* קודקודים: BL שמאל-תחתון, BR ימין-תחתון, TR ימין-עליון, TL שמאל-עליון */
+const NAMES = { BL: "A", BR: "B", TR: "C", TL: "D" };
+const WHERE = { BL: "השמאלית-התחתונה", BR: "הימנית-התחתונה", TR: "הימנית-העליונה", TL: "השמאלית-העליונה" };
+function rect() { const x1 = rnd(0, 4), y1 = rnd(1, 3), x2 = rnd(x1 + 2, 9), y2 = rnd(y1 + 2, 6);
+  return { x1, y1, x2, y2, c: { BL: [x1, y1], BR: [x2, y1], TR: [x2, y2], TL: [x1, y2] } }; }
+const sameRow = { BL: "BR", BR: "BL", TL: "TR", TR: "TL" }, sameCol = { BL: "TL", TL: "BL", BR: "TR", TR: "BR" };
+
+function makeQ(type) {
+  const r = rect(), k = pick(["BL", "BR", "TR", "TL"]);
+  const q = { r, type, show: {}, ask: "", fields: [], hint: "", sol: "" };
+  const P = n => r.c[n];
+  if (type === 1) {                         // ★ חסר שיעור אחד בפינה, שלוש פינות נתונות
+    const which = pick(["x", "y"]);
+    for (const n of ["BL", "BR", "TR", "TL"]) q.show[n] = n === k ? (which === "x" ? [null, P(n)[1]] : [P(n)[0], null]) : P(n);
+    q.ask = `במלבן ABCD חסר שיעור אחד בפינה ${NAMES[k]}. מהו?`;
+    q.fields = [{ lab: `${NAMES[k]}: ${which} =`, ans: which === "x" ? P(k)[0] : P(k)[1], c: which }];
+    const mate = which === "x" ? sameCol[k] : sameRow[k];
+    q.hint = which === "x" ? `${NAMES[k]} נמצאת בדיוק מעל או מתחת ל-${NAMES[mate]}. לשתיהן אותו ${cx("x")}.`
+                           : `${NAMES[k]} נמצאת באותה שורה (באותו גובה) כמו ${NAMES[mate]}. לשתיהן אותו ${cy("y")}.`;
+    q.sol = `${NAMES[k]} ו-${NAMES[mate]} על אותה צלע ${which === "x" ? "אנכית" : "אופקית"}, ולכן ${which === "x" ? cx("x = " + P(k)[0]) : cy("y = " + P(k)[1])}. הפינה: ${pt(...P(k), NAMES[k])}.`;
+    q.lv = 1;
+  } else if (type === 2) {                  // ★ פינה רביעית שלמה חסרה
+    for (const n of ["BL", "BR", "TR", "TL"]) q.show[n] = n === k ? [null, null] : P(n);
+    q.ask = `נתונות שלוש פינות של המלבן ABCD. מה שיעורי הפינה ${NAMES[k]}?`;
+    q.fields = [{ lab: `${NAMES[k]}: x =`, ans: P(k)[0], c: "x" }, { lab: "y =", ans: P(k)[1], c: "y" }];
+    q.hint = `את ${cx("x")} לוקחים מהפינה שמעל/מתחת (${NAMES[sameCol[k]]}), ואת ${cy("y")} מהפינה שבאותה שורה (${NAMES[sameRow[k]]}).`;
+    q.sol = `${cx("x")} כמו ב-${NAMES[sameCol[k]]} = ${cx(P(k)[0])}; ${cy("y")} כמו ב-${NAMES[sameRow[k]]} = ${cy(P(k)[1])}. הפינה: ${pt(...P(k), NAMES[k])}.`;
+    q.lv = 1;
+  } else if (type === 3) {                  // ★★ שתי פינות נגדיות, מצאי פינה שלישית
+    const diag = pick([["BL", "TR"], ["TL", "BR"]]), want = diag[0] === "BL" ? pick(["BR", "TL"]) : pick(["BL", "TR"]);
+    for (const n of diag) q.show[n] = P(n); q.show[want] = [null, null];
+    q.ask = `נתונות שתי פינות <b>נגדיות</b> (באלכסון) של המלבן: ${pt(...P(diag[0]), NAMES[diag[0]])} ו-${pt(...P(diag[1]), NAMES[diag[1]])}. מה שיעורי הפינה ${NAMES[want]} (${WHERE[want]})?`;
+    q.fields = [{ lab: `${NAMES[want]}: x =`, ans: P(want)[0], c: "x" }, { lab: "y =", ans: P(want)[1], c: "y" }];
+    const fx = [sameCol[want]].find(n => diag.includes(n)) || diag.find(n => P(n)[0] === P(want)[0]);
+    const fy = diag.find(n => P(n)[1] === P(want)[1]);
+    q.hint = `הפינה החדשה לוקחת ${cx("x")} מנקודה אחת ו-${cy("y")} מהנקודה השנייה. היא ${WHERE[want]} — מעל/מתחת למי היא? ובאותה שורה עם מי?`;
+    q.sol = `היא מעל/מתחת ל-${NAMES[fx]}, ולכן ${cx("x = " + P(want)[0])}; היא באותה שורה עם ${NAMES[fy]}, ולכן ${cy("y = " + P(want)[1])}. הפינה: ${pt(...P(want), NAMES[want])}.`;
+    q.lv = 2;
+  } else if (type === 4) {                  // ★★ פינה + אורך + רוחב
+    const w = r.x2 - r.x1, h = r.y2 - r.y1;
+    q.show = { BL: P("BL"), TR: [null, null] };
+    q.ask = `הפינה השמאלית-התחתונה של מלבן היא ${pt(...P("BL"), "A")}. אורך המלבן (ימינה) הוא ${cx(w)} ורוחבו (למעלה) ${cy(h)}. מה שיעורי הפינה הימנית-העליונה C?`;
+    q.fields = [{ lab: "C: x =", ans: r.x2, c: "x" }, { lab: "y =", ans: r.y2, c: "y" }];
+    q.hint = `מ-A הולכים ${cx(w)} צעדים ימינה (מוסיפים ל-${cx("x")}) ו-${cy(h)} צעדים למעלה (מוסיפים ל-${cy("y")}).`;
+    q.sol = `${cx(`x = ${r.x1} + ${w} = ${r.x2}`)}, ${cy(`y = ${r.y1} + ${h} = ${r.y2}`)}. הפינה: ${pt(r.x2, r.y2, "C")}.`;
+    q.lv = 2; q.wh = true;
+  } else if (type === 5) {                  // ★★★ שטח נתון, שיעור x חסר
+    const w = r.x2 - r.x1, h = r.y2 - r.y1, A = w * h;
+    q.show = { BL: P("BL"), TL: P("TL"), BR: [null, r.y1] };
+    q.ask = `שטח המלבן ABCD הוא <b>${A}</b> משבצות. נתונות הפינות ${pt(...P("BL"), "A")} ו-${pt(...P("TL"), "D")}. מהו שיעור ה-${cx("x")} של הפינה B?`;
+    q.fields = [{ lab: "B: x =", ans: r.x2, c: "x" }];
+    q.hint = `קודם מוצאים את הגובה: ${cy(`${r.y2} − ${r.y1}`)}. אחר כך שטח : גובה = אורך. ואז מוסיפים את האורך ל-${cx("x")} של A.`;
+    q.sol = `גובה ${cy(`${r.y2} − ${r.y1} = ${h}`)}; אורך ${ltr(`${A} : ${h} = ${w}`)}; ${cx(`x = ${r.x1} + ${w} = ${r.x2}`)}. הפינה: ${pt(r.x2, r.y1, "B")}.`;
+    q.lv = 3;
+  } else {                                  // ★★★ היקף נתון, שיעור y חסר
+    const w = r.x2 - r.x1, h = r.y2 - r.y1, per = 2 * (w + h);
+    q.show = { BL: P("BL"), BR: P("BR"), TL: [r.x1, null] };
+    q.ask = `היקף המלבן ABCD הוא <b>${per}</b>. נתונות הפינות ${pt(...P("BL"), "A")} ו-${pt(...P("BR"), "B")}. מהו שיעור ה-${cy("y")} של הפינה D?`;
+    q.fields = [{ lab: "D: y =", ans: r.y2, c: "y" }];
+    q.hint = `האורך הוא ${cx(`${r.x2} − ${r.x1}`)}. בהיקף יש שני אורכים ושני רוחבים: היקף פחות שני אורכים, ואז חלקי 2 — זה הגובה.`;
+    q.sol = `אורך ${cx(`${r.x2} − ${r.x1} = ${w}`)}; ${ltr(`${per} − 2·${w} = ${2 * h}`)}, ו-${ltr(`${2 * h} : 2 = ${h}`)} זה הגובה; ${cy(`y = ${r.y1} + ${h} = ${r.y2}`)}. הפינה: ${pt(r.x1, r.y2, "D")}.`;
+    q.lv = 3;
+  }
+  return q;
+}
+
+let QS = [], cur = 0, res = [];
+function newSet() { QS = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6].map(makeQ); res = Array(10).fill(null); cur = 0;
+  document.getElementById("done").hidden = true; document.getElementById("card").hidden = false; render(); }
+function prog() {
+  const p = document.getElementById("prog"); p.innerHTML = "";
+  QS.forEach((_, i) => { const b = document.createElement("button"); b.textContent = i + 1;
+    b.className = (i === cur ? "cur " : "") + (res[i] === true ? "ok" : res[i] === false ? "bad" : "");
+    b.setAttribute("aria-label", `שאלה ${i + 1}`); b.onclick = () => { cur = i; render(); }; p.appendChild(b); });
+}
+function draw(q, solved) {
+  const g = board(document.getElementById("svg")), r = q.r;
+  const full = solved || q.type <= 2;
+  el("rect", { x: px(r.x1), y: py(r.y2), width: (r.x2 - r.x1) * S, height: (r.y2 - r.y1) * S, fill: "var(--rect)",
+    stroke: "var(--rect-line)", "stroke-width": 3, "stroke-dasharray": full ? "none" : "8 6", opacity: full ? 1 : .55 }, g);
+  for (const n of ["BL", "BR", "TR", "TL"]) {
+    const sh = solved ? r.c[n] : q.show[n];
+    if (!sh) continue;
+    const [X, Y] = r.c[n], unknown = !solved && (sh[0] === null || sh[1] === null);
+    el("circle", { cx: px(X), cy: py(Y), r: unknown ? 9 : 6, fill: unknown ? "var(--q)" : "var(--ink)" }, g);
+    const below = n[0] === "B", left = n[1] === "L";
+    label(g, px(X) + (left ? -6 : 6), py(Y) + (below ? 26 : -12), sh[0], sh[1], NAMES[n], left ? "end" : "start");
+  }
+  if (q.wh && !solved) {
+    txt(g, (px(r.x1) + px(r.x2)) / 2, py(r.y1) + 24, `אורך ${r.x2 - r.x1}`, { fill: "var(--x)", "font-weight": 700 });
+    txt(g, px(r.x1) + 10, (py(r.y1) + py(r.y2)) / 2, `רוחב ${r.y2 - r.y1}`, { fill: "var(--y)", "font-weight": 700, "text-anchor": "start" });
+  }
+}
+function render() {
+  const q = QS[cur]; prog();
+  document.getElementById("qno").textContent = `שאלה ${cur + 1} מתוך 10`;
+  const L = document.getElementById("lvl");
+  L.textContent = ["", "★ בסיס", "★★ בינוני", "★★★ אתגר"][q.lv]; L.className = "lvl l" + q.lv;
+  document.getElementById("ask").innerHTML = q.ask;
+  const A = document.getElementById("answers"); A.innerHTML = "";
+  q.fields.forEach((f, i) => {
+    const lab = document.createElement("label");
+    lab.innerHTML = `<span class="pair"><span class="${f.c === "x" ? "xc" : "yc"}">${f.lab}</span></span>`;
+    const inp = document.createElement("input"); inp.id = "f" + i; inp.inputMode = "numeric"; inp.className = f.c === "x" ? "ix" : "iy";
+    inp.setAttribute("aria-label", f.lab); inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+    lab.querySelector(".pair").appendChild(inp); A.appendChild(lab);
+  });
+  const fb = document.getElementById("fb"); fb.className = "fb"; fb.innerHTML = "כתבי את המספרים החסרים ולחצי ״בדיקה״.";
+  draw(q, false);
+}
+function check() {
+  const q = QS[cur]; let all = true, any = false;
+  q.fields.forEach((f, i) => { const inp = document.getElementById("f" + i), v = inp.value.trim();
+    if (v !== "") any = true; const ok = v !== "" && +v === f.ans; all = all && ok; inp.classList.toggle("good", ok); inp.classList.toggle("wrong", !ok); });
+  const fb = document.getElementById("fb");
+  if (!any) { fb.className = "fb"; fb.innerHTML = "עוד לא כתבת תשובה."; return; }
+  if (res[cur] === null) res[cur] = all;
+  fb.className = "fb " + (all ? "ok" : "bad");
+  fb.innerHTML = all ? `<b class="t">נכון!</b> ${q.sol}` : `<b class="t">עוד לא.</b> ${q.hint}`;
+  if (all) draw(q, true);
+  prog(); finishIfDone();
+}
+function finishIfDone() {
+  if (res.some(r => r === null)) return;
+  const n = res.filter(Boolean).length;
+  setTimeout(() => {
+    document.getElementById("score").textContent = `${n} / 10`;
+    document.getElementById("verdict").innerHTML = n >= 9 ? "שליטה מלאה! את יודעת להשלים שיעורים." :
+      n >= 7 ? "כמעט שם. חזרי על השאלות האדומות (לחצי על המספר שלהן למעלה)." :
+      "כדאי לחזור לעמוד ״צעדים במערכת הצירים״ (תחנות 2 ו-2ב), ואז לנסות סט חדש.";
+    document.getElementById("done").hidden = false;
+  }, 900);
+}
+document.getElementById("check").onclick = check;
+document.getElementById("hint").onclick = () => { const fb = document.getElementById("fb"); fb.className = "fb"; fb.innerHTML = "<b class='t'>רמז:</b> " + QS[cur].hint; };
+document.getElementById("show").onclick = () => { const q = QS[cur]; if (res[cur] === null) res[cur] = false;
+  const fb = document.getElementById("fb"); fb.className = "fb"; fb.innerHTML = "<b class='t'>פתרון:</b> " + q.sol; draw(q, true); prog(); finishIfDone(); };
+document.getElementById("next").onclick = () => { cur = (cur + 1) % 10; render(); };
+document.getElementById("again").onclick = newSet;
+newSet();
+</script>

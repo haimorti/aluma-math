@@ -27,7 +27,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 .xc { color: var(--x); font-weight: 700; } .yc { color: var(--y); font-weight: 700; }
-.xc, .yc { direction: ltr; unicode-bidi: isolate; }
+.xc, .yc { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
 h1 { font-family: var(--display); font-size: 1.9rem; margin: 0; text-wrap: balance; }
 h2 { font-family: var(--display); font-size: 1.3rem; margin: 0; text-wrap: balance; }
 .rule { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
