@@ -13,6 +13,8 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_ws01 as w1  # noqa: E402  (CSS, page, ex, parts, L, fig, ...)
+from fractions import Fraction as Fr  # noqa: E402
+from svgkit import numline as nl2, txt as stxt  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "worksheets"
@@ -50,6 +52,23 @@ assert sorted(SITES, key=SITES.get) == ["ים המלח", "הכינרת", "איל
 assert max(-7, -1, 2) == 2 and max(-30, -24, -18) == -18 and max(-10, -6, -3) == -3
 assert abs(-7) == 7 and abs(4) == 4 and abs(0) == 0 and abs(-12) == 12 and abs(-9) > abs(5)
 assert [x for x in range(-10, 11) if abs(x) == 6] == [-6, 6]
+
+
+EX3 = [dict(lo=-20, hi=10, step=5, lab={-20, -10, 0}, box={-15, -5, 5, 10}, cell=17, mode="int"),
+       dict(lo=-3, hi=1, step=Fr(1, 2), lab={-2, -1}, box={-3, Fr(-5, 2), Fr(-1, 2), 0, 1}, cell=120, mode="dec"),
+       dict(lo=-1, hi=1, step=Fr(1, 4), lab={Fr(-1, 2), Fr(1, 2)}, box={-1, Fr(-3, 4), 0, Fr(3, 4)}, cell=230, mode="frac")]
+EX4 = [dict(lo=-3, hi=2, step=Fr(1, 2), lab={-2, 1}, pts=[(Fr(-5, 2), "A"), (Fr(-1, 2), "B"), (Fr(3, 2), "C")], cell=95, mode="dec"),
+       dict(lo=-40, hi=20, step=10, lab={-40, 0}, pts=[(-30, "D"), (-10, "E"), (20, "F")], cell=8, mode="int")]
+EX6 = [("״בין המספרים (−3) ל-(−2) אין אף מספר.״", False, "דוגמה נגדית: (−2.5) נמצא ביניהם."),
+       ("״כל מספר שלילי קטן מכל מספר חיובי.״", True, "השליליים משמאל ל-0 והחיוביים מימין לו."),
+       ("״מבין שני מספרים שליליים, הגדול הוא זה שהערך המוחלט שלו גדול.״", False,
+        "דוגמה נגדית: |−9| > |−2| אבל (−9) < (−2)."),
+       ("״אם a נמצא משמאל ל-b על ציר המספרים, אז a < b.״", True, "על הציר, משמאל פירושו קטן יותר."),
+       ("״המספר הנגדי של מספר שלילי הוא תמיד חיובי.״", True, "הוא באותו מרחק מ-0, בצד השני — הצד החיובי.")]
+
+
+def _vals(sp, key):
+    return sorted(Fr(v) for v in sp[key])
 
 
 # ---------------------------------------------------------------- ציר מספרים (SVG)
@@ -115,7 +134,7 @@ SUB = w1.SUB
 # ---------------------------------------------------------------- דף העבודה
 def build_ws():
     w1.LEVELS.clear()
-    w1.LEVELS.update({1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 2, 7: 2, 8: 1, 9: 2, 10: 1, 11: 2, 12: 1, 13: 2,
+    w1.LEVELS.update({1: 1, 2: 1, 3: 2, 4: 2, 5: 1, 6: 3, 7: 2, 8: 1, 9: 2, 10: 1, 11: 2, 12: 1, 13: 2,
                       14: 1, 15: 2})
     e1 = w1.ex(1,f"מעלית בבניין עוצרת בכל הקומות מ-{L(n(-4))} עד {L(n(6))}. קומת הכניסה היא קומה 0.",
                w1.parts([
@@ -131,24 +150,23 @@ def build_ws():
                    "25 מטרים מעל פני הים.",
                    "שלוש קומות מעל קומת הכניסה.",
                ]))
-    e3 = w1.ex(3, "השלימו את המספרים החסרים (במסגרות) בכל ציר מספרים:",
-               '<div class="lines">' +
-               line_fig("א.", numline(-6, 3, labels={-6, -4, -3, -1, 0, 1, 3}, boxes={-5, -2, 2})) +
-               line_fig("ב.", numline(-3, 6, labels={-3, -2, 0, 1, 2, 4, 5}, boxes={-1, 3, 6})) + "</div>")
-    e4 = w1.ex(4, "כתבו את המספר המסומן בכל אחת מהנקודות A, B, C ו-D:",
-               '<div class="lines">' + line_fig("", numline(-5, 5, labels={-5, 0, 5},
-                                                          points=[(-3, "A"), (-1, "B"), (2, "C"), (4, "D")])) +
-               "</div>")
+    e3 = w1.ex(3, "השלימו את המספרים החסרים (במסגרות). שימו לב: בכל ציר הקפיצה בין שנתות שונה, ולא תמיד 0 רשום!",
+               '<div class="lines">' + "".join(
+                   line_fig(w1.HE[i] + ".", nl2(sp["lo"], sp["hi"], step=sp["step"], labeled=sp["lab"], boxes=sp["box"],
+                                                cell=sp["cell"], mode=sp["mode"], w=560))
+                   for i, sp in enumerate(EX3)) + "</div>")
+    e4 = w1.ex(4, "כתבו את המספר שמייצגת כל נקודה. קבעו קודם כמה שווה כל קפיצה בין שתי שנתות.",
+               '<div class="lines">' + "".join(
+                   line_fig(w1.HE[i] + ".", nl2(sp["lo"], sp["hi"], step=sp["step"], labeled=sp["lab"],
+                                                points=sp["pts"], cell=sp["cell"], mode=sp["mode"], w=560))
+                   for i, sp in enumerate(EX4)) + "</div>")
     e5 = w1.ex(5, "לכל אחד מהמספרים הבאים קבעו: האם הוא נמצא בחלק החיובי של ציר המספרים, בחלק השלילי, "
                   "או שאינו חיובי ואינו שלילי?",
                '<div class="cmp">' + "".join(
                    f'<span class="it"><b>{w1.HE[i]}.</b> {L(n(v))}</span>'
                    for i, v in enumerate([-7, 3, 0, -12, 9, -1])) + "</div>")
-    e6 = w1.ex(6, "בכל סעיף קבעו אם הטענה נכונה, והסבירו (אפשר לצייר ציר מספרים):",
-               w1.parts([
-                   f"גיא טוען: ״{L(n(-9))} גדול מ-{L(n(-2))}, כי 9 גדול מ-2״. האם גיא צודק?",
-                   "נועם טוענת: ״המספר 0 הוא מספר חיובי״. האם נועם צודקת?",
-               ]))
+    e6 = w1.ex(6, "קבעו אם כל טענה נכונה או שגויה. אם נכונה — הסבירו בעזרת ציר המספרים; אם שגויה — הציגו דוגמה נגדית.",
+               w1.parts([t for t, _, _ in EX6]), star=True)
     e7 = w1.ex(7, "",
                w1.parts([
                    f"איזו טמפרטורה נמוכה יותר: {L(n(-15) + '°C')} או {L(n(-6) + '°C')}? הסבירו.",
@@ -218,12 +236,16 @@ def build_answers():
     A.append(f"<li><b>1.</b> א. {L(', '.join(n(v) for v in [-1, -2, -3, -4]))}. ב. 6 קומות. "
              f"ג. {L(n(-1))} (היא קרובה יותר ל-0, ולכן נמצאת מימין ל-{L(n(-3))} על הציר).</li>")
     A.append(f"<li><b>2.</b> א. {L(n(-15))}. ב. {L(n(-8) + '°C')}. ג. {L(n(-120))} ש״ח. ד. {L(n(25))}. ה. {L(n(3))}.</li>")
-    A.append(f"<li><b>3.</b> א. {L(', '.join(lab(v) for v in [-5, -2, 2]))}. ב. {L(', '.join(lab(v) for v in [-1, 3, 6]))}.</li>")
-    A.append(f"<li><b>4.</b> {L('A = ' + n(-3))}, {L('B = ' + n(-1))}, {L('C = ' + n(2))}, {L('D = ' + n(4))}.</li>")
+    A.append("<li><b>3.</b> " + " ; ".join(
+        f"{w1.HE[i]}. קפיצה {L(stxt(sp['step'], sp['mode'], paren=False, plus=False))}: " +
+        L(", ".join(stxt(v, sp["mode"], paren=False) for v in _vals(sp, "box")))
+        for i, sp in enumerate(EX3)) + " (משמאל לימין).</li>")
+    A.append("<li><b>4.</b> " + " ; ".join(
+        f"{w1.HE[i]}. " + ", ".join(L(nm + " = " + stxt(v, sp["mode"])) for v, nm in sp["pts"])
+        for i, sp in enumerate(EX4)) + "</li>")
     A.append(f"<li><b>5.</b> א. שלילי. ב. חיובי. ג. 0 אינו חיובי ואינו שלילי. ד. שלילי. ה. חיובי. ו. שלילי.</li>")
-    A.append(f"<li><b>6.</b> א. גיא לא צודק: על ציר המספרים {L(n(-9))} נמצא משמאל ל-{L(n(-2))}, ולכן הוא קטן ממנו "
-             f"({L(n(-9) + ' &lt; ' + n(-2))}); ככל שמספר שלילי רחוק יותר מ-0, כך הוא קטן יותר. "
-             "ב. נועם לא צודקת: 0 אינו חיובי ואינו שלילי.</li>")
+    A.append("<li><b>6*.</b> " + " ; ".join(f"{w1.HE[i]}. {'נכונה' if ok else 'שגויה'} — {why}"
+                                            for i, (_, ok, why) in enumerate(EX6)) + "</li>")
     A.append(f"<li><b>7.</b> א. {L(n(-15) + '°C')} (רחוקה יותר מ-0 בצד השלילי). ב. {L(n(-20) + '°C')} "
              f"(שלילית, ולכן נמוכה מכל טמפרטורה חיובית). ג. דוגמה: {L(n(-5) + '°C')} "
              f"(כל מספר שלילי גדול מ-{L(n(-8))}, כלומר בין {L(n(-8))} ל-0). "
