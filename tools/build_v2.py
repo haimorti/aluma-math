@@ -581,7 +581,6 @@ def t5():
         n += 1
         MAP[orig] = n
         body = re.sub(r'(<div class="num(?: star)?">)\d+(\*?)</div>', rf"\g<1>{n}\2</div>", body, count=1)
-        body = body.replace("★ בסיס".replace(" ", "<br>"), "")
         out.append(body + "</section>" + rest)
     html = "".join(out)
     html = html.replace(w1.LEGEND, LEGEND).replace("דף עבודה 5 — זוויות", "נושא 5 — זוויות")
