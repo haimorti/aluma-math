@@ -1,0 +1,70 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הסברים</title><style>
+@page { size: A4; margin: 13mm 14mm 17mm; }
+* { box-sizing: border-box; }
+html { direction: rtl; }
+body { margin: 0; font-family: "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 11.5pt;
+       line-height: 1.5; color: #111; text-align: right; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.topics { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 0 0 6px; font-size: 8.6pt; }
+.topics .tl { color: #555; margin-left: 4px; }
+.chip { border: 1px solid #b8c4e0; border-radius: 10px; padding: 1px 8px; color: #6b7280; background: #f8fafc; }
+.chip.on { background: #1f3a8a; color: #fff; border-color: #1f3a8a; }
+.runfoot { position: fixed; bottom: -11mm; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: #1f3a8a;
+           border-top: 1px solid #c7d2ea; padding-top: 2px; }
+header { background: #1f3a8a; color: #fff; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; }
+header h1 { font-size: 17pt; margin: 0; }
+header .sub { font-size: 9.5pt; opacity: .92; margin-top: 2px; }
+.nameline { display: flex; justify-content: space-between; margin: 6px 2px 8px; font-size: 10.5pt; }
+.note { background: #eef3fb; border-right: 4px solid #1f3a8a; padding: 6px 10px; margin: 0 0 10px;
+        font-size: 10.5pt; border-radius: 3px; }
+.note p { margin: 2px 0; }
+h2 { break-after: avoid; font-size: 13pt; color: #1f3a8a; margin: 12px 0 6px; border-bottom: 1.5px solid #1f3a8a; padding-bottom: 2px; }
+.ex { display: flex; gap: 9px; margin: 0 0 13px; break-inside: avoid; }
+.numcol { flex: none; width: 36px; text-align: center; }
+.lvl { font-size: 7.5pt; line-height: 1.15; font-weight: bold; margin-top: 2px; }
+.num { margin: 1px auto 0; width: 25px; height: 25px; border-radius: 50%; background: #1f3a8a; color: #fff;
+       text-align: center; line-height: 25px; font-weight: bold; font-size: 11pt; }
+.num.star { background: #b45309; }
+.body { flex: 1; min-width: 0; }
+.lead { margin: 0 0 4px; }
+.p { margin: 3px 0; }
+.row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.row .q { flex: 1 1 250px; min-width: 0; }
+.figs { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin: 4px 0; }
+.fig { text-align: center; font-size: 10pt; break-inside: avoid; }
+.fig .cap { margin-top: 1px; font-weight: bold; }
+svg.plane { max-width: 100%; height: auto; }
+table.tbl { border-collapse: collapse; margin: 4px 0 6px; }
+table.tbl th, table.tbl td { border: 1.2px solid #1f3a8a; padding: 3px 11px; text-align: center; }
+table.tbl th { background: #dbe6fb; }
+.legend { font-size: 10.5pt; margin: 2px 0 2px; }
+.ans li { margin: 5px 0; }
+.ans ol { list-style: none; padding: 0; margin: 4px 0; }
+.small { font-size: 9.5pt; color: #444; }
+
+.grid2, .grid3, .grid4 { display: grid; gap: 7px 18px; margin: 4px 0 2px; }
+.grid2 { grid-template-columns: repeat(2, 1fr); }
+.grid3 { grid-template-columns: repeat(3, 1fr); }
+.grid4 { grid-template-columns: repeat(4, 1fr); }
+.it { white-space: nowrap; }
+.box { display: inline-block; width: 24px; height: 20px; border: 1.5px solid #1f3a8a; background: #fff;
+       vertical-align: middle; margin: 0 4px; border-radius: 2px; }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+      line-height: 1.05; font-size: .82em; margin: 0 1px; }
+.fr i { font-style: normal; border-bottom: 1.2px solid #111; padding: 0 2px; }
+.fr b { font-weight: normal; padding: 0 2px; }
+.grey { color: #666; font-size: 9.5pt; font-weight: normal; }
+.lines { display: flex; flex-direction: column; gap: 2px; margin: 4px 0; }
+.lines .fig { display: flex; align-items: center; gap: 8px; text-align: right; }
+.lines .fig .cap { margin: 0; min-width: 22px; }
+.ans li { margin: 5px 0; }
+.ans ol { list-style: none; padding: 0; margin: 4px 0; }
+.blank { display: inline-block; min-width: 42px; border-bottom: 1.4px solid #111; margin: 0 3px; height: 1em; }
+table.tbl td.l { text-align: right; }
+
+.help { margin-top: 5px; padding-top: 3px; border-top: 1px dashed #c7d2ea; font-size: 9.5pt; color: #4b5563; }
+.help b { color: #1f3a8a; }
+.exp { break-inside: avoid; border: 1.2px solid #c7d2ea; border-radius: 8px; padding: 6px 11px; margin: 0 0 8px; }
+.exp h3 { margin: 0 0 3px; font-size: 11.5pt; color: #1f3a8a; }
+.exp .ltr { white-space: nowrap; }
+</style></head><body><header><h1>הסברים</h1><div class="sub">איך פותרים כל תרגיל, שלב אחר שלב · קוראים אחרי שניסית לבד</div></header><h2>נושא 5 · זוויות</h2><section class="exp"><h3>תרגיל 1</h3><b>שלב 1:</b> סופרים זוגות של קרניים: AB-BD, BD-BC, BA-BC — שלוש זוויות.<br><b>שלב 2:</b> בכל שם, B באמצע: ∢ABD = ∢DBA וכו׳.<br><b>שלב 3:</b> ∢B מתאים רק כשבקודקוד יש זווית אחת.</section><section class="exp"><h3>תרגיל 3</h3><b>השיטה:</b> שוק על קו משבצות אופקי ושוק על קו אנכי → ישרה. שוק אחת על קו והשנייה ״נוטה״ פנימה → חדה, החוצה → קהה. אף שוק לא על קו → אי אפשר לקבוע רק לפי המשבצות.</section><section class="exp"><h3>תרגיל 6</h3><b>השיטה:</b> בודקים אם ∢ABD הוא בדיוק חצי מ-∢ABC. א. <span class="ltr">35 = 70 : 2</span> ✓. ב. <span class="ltr">96 : 2 = 48 ≠ 46</span>. ג. <span class="ltr">120 − 60 = 60</span>, שתי הזוויות שוות ✓.</section><section class="exp"><h3>תרגיל 9</h3><b>השיטה:</b> זווית גדולה שמורכבת מזוויות סמוכות = סכום החלקים. חלק חסר = הגדולה פחות מה שידוע.</section><section class="exp"><h3>תרגיל 14</h3><b>השיטה:</b> זוויות צמודות <span class="ltr">= 180°</span>. α <span class="ltr">= 180</span> פחות הזווית הנתונה.</section><section class="exp"><h3>תרגיל 17</h3><b>א:</b> <span class="ltr">(180 − 30) : 2 = 75</span>, ו-<span class="ltr">75 + 30 = 105</span>. <b>ב:</b> <span class="ltr">∢DBC = 180 − 64 = 116</span>. החצאים: 32 ו-58, ויחד 90 — תמיד חצי מ-<span class="ltr">180</span>.</section><section class="exp"><h3>תרגיל 18</h3><b>השיטה:</b> ליד הזווית <span class="ltr">136 (</span>על אותו ישר) — צמודה: <span class="ltr">180 − 136 = 44</span>. מולה — קודקודית: שווה לה. כך ממלאים את כל ארבע הזוויות.</section><h2>נושא 3 · חיבור מספרים מכוונים</h2><section class="exp"><h3>תרגיל 1</h3><b>השיטה:</b> אותו סימן — מחברים וסימן נשאר. סימנים שונים — מחסרים קטן מגדול וסימן של ה״חזק״. בשברים — קודם מכנה משותף.<br>א. <span class="ltr">3.75 − 1.25 = 2.5</span>, ה״חזק״ שלילי: <span class="ltr">−2.5</span>. ב. <span class="ltr">−⅔ = −4/6</span>, ועוד <span class="ltr">−1/6</span>: <span class="ltr">−5/6</span>. ג. <span class="ltr">2½ = 10/4</span>, <span class="ltr">19/4 − 10/4 = 9/4</span>, שלילי: <span class="ltr">−2¼</span>. ד. <span class="ltr">0.80 − 0.35 = 0.45</span>, שלילי.</section><section class="exp"><h3>תרגיל 2</h3><b>השיטה:</b> שואלים ״כמה צריך להוסיף כדי להגיע ל...?״ ומדמיינים קפיצה על הציר.<br>א. מ-? יורדים <span class="ltr">3.5</span> ומגיעים ל-−1, לכן <span class="ltr">? = 2.5</span>. ב. מ-−⅓ ל-½ עולים ⅓ + ½ = ⅚. ג. ? ועוד <span class="ltr">12 = −30</span>, לכן <span class="ltr">? = −42</span>. ד. נגדי: <span class="ltr">+4.2</span>.</section><section class="exp"><h3>תרגיל 4</h3><b>השיטה:</b> כל ״עלה / הופקד״ = חיובי, כל ״ירד / נמשך״ = שלילי, ומחברים הכול לתרגיל אחד.<br>א. <span class="ltr">(−2)+(+7)+(−9)+(+3) = −1</span>. ב. <span class="ltr">(−350)+(+120)+(+400)+(−230) = −60</span>; מ-<span class="ltr">−60</span> ל-<span class="ltr">+100</span> צריך <span class="ltr">160</span>. ג. <span class="ltr">(−6.5)+(+9.25) = 2.75</span>.</section><section class="exp"><h3>תרגיל 7</h3><b>השיטה:</b> בוחרים מספרים שמתאימים, למשל <span class="ltr">x = −5, y = 2</span>, ובודקים — ואז מסבירים בכלל.<br>x + y: x ״חזק״ יותר → שלילי. x + x: שני שליליים → שלילי. y + y: חיובי. −x חיובי, ו-y + (−x) הוא שני חיוביים → חיובי.</section><h2>נושא 2 · מספרים מכוונים וציר המספרים</h2><section class="exp"><h3>תרגיל 1</h3><b>השיטה:</b> בוחרים שתי שנתות עם מספרים, מחשבים את ההפרש ביניהם וסופרים כמה קפיצות יש ביניהן. הפרש : קפיצות = קפיצה אחת.<br><b>א:</b> בין <span class="ltr">−12</span> ל-−8 שתי קפיצות, <span class="ltr">4 : 2 = 2</span>. משמאל לימין: <span class="ltr">−14, ..., −10, ..., −4, ..., 0, 2</span>.<br><b>ב:</b> בין <span class="ltr">−0.6</span> ל-<span class="ltr">−0.2</span> שתי קפיצות, <span class="ltr">0.4 : 2 = 0.2</span>. ממשיכים בקפיצות של <span class="ltr">0.2</span> לשני הכיוונים.<br><b>ג:</b> בין −⅔ ל-⅓ שלוש קפיצות, <span class="ltr">1 : 3 = ⅓</span>. ה-0 נמצא שתי קפיצות מימין ל-−⅔.</section><section class="exp"><h3>תרגיל 4</h3><b>השיטה:</b> הופכים לאותה צורה (עשרוני) ומשווים. בשליליים — מי שקרוב ל-0 גדול יותר.<br>א. <span class="ltr">−0.75</span> מול <span class="ltr">−0.7</span>: <span class="ltr">−0.75</span> רחוק יותר, ולכן קטן. ב. <span class="ltr">−2½ = −2.5</span>. ג. <span class="ltr">−0.09</span> קרוב יותר ל-0 מ-<span class="ltr">−0.10</span>, ולכן גדול. ד. <span class="ltr">−⅓ = −0.333</span>..., רחוק יותר מ-<span class="ltr">−0.33</span>, ולכן קטן.</section><section class="exp"><h3>תרגיל 5</h3><b>הרעיון:</b> <span class="ltr">|x|</span> הוא המרחק מ-0.<br>א. מרחק קטן מ-5: מ-−4 עד 4 — 9 מספרים. ב. מרחק 3 או 4: <span class="ltr">−4, −3, 3, 4</span>. ג. השלמים בין <span class="ltr">−7.5</span> ל-<span class="ltr">3.2</span> הם −7 עד 3: שבעה שליליים, 0, ושלושה חיוביים — 11. ד. מרחק לא יכול להיות שלילי.</section><section class="exp"><h3>תרגיל 8</h3><b>השיטה:</b> מנסים מספרים — חיובי, שלילי ו-0. אם מצאת דוגמה אחת שלא מתאימה, הטענה לא נכונה.<br>א. 0 הוא הנגדי של עצמו. ב. <span class="ltr">|−5| &gt; |2|</span> אבל <span class="ltr">−5 &lt; 2</span>. ג. <span class="ltr">−0.5, −0.55, −0.555</span> ... — אינסוף. ד. הנגדי של שלילי הוא חיובי, וחיובי גדול משלילי. ה. לחיובי |x| = x, לשלילי |x| חיובי ולכן גדול מ-x.</section><h2>נושא 4 · הרחבת מערכת הצירים</h2><section class="exp"><h3>תרגיל 2</h3><b>השיטה:</b> קטע מקביל לציר: שיעור אחד שווה בשתי הנקודות. האורך = הגדול פחות הקטן של השיעור השני.<br>א. <span class="ltr">4 − (−3.5) = 4 + 3.5 = 7.5</span>. ב. <span class="ltr">1.5 − (−6.5) = 8</span>. ג. <span class="ltr">−1 − (−7) = −1 + 7 = 6</span>.</section><section class="exp"><h3>תרגיל 6</h3><b>שלב 1:</b> ברביע IV: x חיובי ו-y שלילי. כלומר a חיובי ו-b שלילי.<br><b>שלב 2:</b> בכל נקודה קובעים סימן לכל שיעור: −a שלילי, −b חיובי. <span class="ltr">(−a, b) = (−,−) → III; (b, a) = (−,+) → II; (−b, −a) = (+,−) → IV; (a, 0) →</span> על ציר ה-x.</section><section class="exp"><h3>תרגיל 7</h3><b>שלב 1:</b> <span class="ltr">AB = 5 − (−3) = 8</span>. בהיקף שני אורכים ושני רוחבים: <span class="ltr">24 − 16 = 8</span>, רוחב <span class="ltr">8 : 2 = 4</span>.<br><b>שלב 2:</b> עולים 4 מ-<span class="ltr">y = −1 (y = 3)</span> או יורדים <span class="ltr">4 (y = −5)</span>. <b>שלב 3:</b> בגרסה העליונה y מ-−1 עד 3, ו-0 ביניהם — חוצה את ציר ה-x.</section><h2>נושא 1 · מערכת צירים וגרפים</h2><section class="exp"><h3>תרגיל 1</h3><b>שלב 1:</b> AB אופקית (לשתי הנקודות <span class="ltr">y = 1)</span>, ולכן האורך הוא ההפרש בין ה-x: <span class="ltr">8 − 2 = 6</span>.<br><b>שלב 2:</b> שטח = אורך · גובה, ולכן הגובה <span class="ltr">30 : 6 = 5</span>.<br><b>שלב 3:</b> C ו-D נמצאות 5 משבצות מעל B ו-A: ה-x נשאר, וה-y הוא <span class="ltr">1 + 5 = 6</span>. <span class="ltr">C(8, 6)</span>, <span class="ltr">D(2, 6)</span>.<br><b>שלב 4:</b> היקף = <span class="ltr">2 · (6 + 5) = 22</span>.</section><section class="exp"><h3>תרגיל 4</h3><b>שלב 1:</b> D באותה שורה של <span class="ltr">C (y = 4)</span> ומתחת ל-<span class="ltr">E (x = 6)</span>: <span class="ltr">D(6, 4)</span>. F מעל A ובשורה של E: <span class="ltr">F(1, 6)</span>.<br><b>שלב 2 — שטח:</b> המלבן הגדול <span class="ltr">(9 − 1) · (6 − 1) = 8 · 5 = 40</span>. החלק החסר (ימין-למעלה) <span class="ltr">3 · 2 = 6</span>. <span class="ltr">40 − 6 = 34</span>.<br><b>שלב 3 — היקף:</b> סופרים את כל הצלעות: <span class="ltr">8 + 3 + 3 + 2 + 5 + 5 = 26</span>. הצלעות של ה״שקע״ (3 ו-2) באות במקום החלקים שנחתכו מהמלבן, ולכן ההיקף כמו של המלבן 8 על 5.</section><section class="exp"><h3>תרגיל 7</h3><b>א:</b> מחשבים את ההפרש בכל יום: <span class="ltr">6, 5, 7, 4, 0</span>. הגדול — יום ג׳ <span class="ltr">(18</span> מול <span class="ltr">11)</span>.<br><b>ב:</b> מחברים: חנות א׳ 63, חנות ב׳ 59. ההפרש 4.<br><b>ג:</b> מוצאים את הימים שבהם חנות א׳ פחות מ-<span class="ltr">12 (</span>ב׳: 10, ד׳: 9) ובודקים רק אותם: <span class="ltr">15 &gt; 10</span> ו-<span class="ltr">13 &gt; 9</span> — הטענה נכונה.<br><b>ד:</b> הנקודות מתלכדות כשהמספרים שווים: יום ה׳, 12 ו-12.</section></body></html>
