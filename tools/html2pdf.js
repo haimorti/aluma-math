@@ -20,7 +20,8 @@ const path = require('path');
     opts.footerTemplate =
       '<div dir="rtl" style="width:100%;margin:0 14mm;font-family:Liberation Sans,DejaVu Sans,sans-serif;' +
       'font-size:8.5pt;color:#1f3a8a;border-top:1px solid #c7d2ea;padding-top:3px;display:flex;justify-content:space-between">' +
-      '<span><b>' + esc(foot) + '</b></span><span>עמוד <span class="pageNumber"></span> מתוך <span class="totalPages"></span></span></div>';
+      '<span><b>' + esc(foot) + '</b></span>' +
+      (process.env.NO_LOCAL_PAGES ? '' : '<span>עמוד <span class="pageNumber"></span> מתוך <span class="totalPages"></span></span>') + '</div>';
   }
   await page.pdf(opts);
   await browser.close();
