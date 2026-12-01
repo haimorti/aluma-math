@@ -1,0 +1,70 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הסברים — נושא 2: מספרים מכוונים וציר המספרים</title><meta name="runfoot" content="את פותרת עכשיו: נושא 2: מספרים מכוונים וציר המספרים (עמ׳ 39–58)"><style>
+@page { size: A4; margin: 13mm 14mm 17mm; }
+* { box-sizing: border-box; }
+html { direction: rtl; }
+body { margin: 0; font-family: "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 11.5pt;
+       line-height: 1.5; color: #111; text-align: right; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.topics { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 0 0 6px; font-size: 8.6pt; }
+.topics .tl { color: #555; margin-left: 4px; }
+.chip { border: 1px solid #b8c4e0; border-radius: 10px; padding: 1px 8px; color: #6b7280; background: #f8fafc; }
+.chip.on { background: #1f3a8a; color: #fff; border-color: #1f3a8a; }
+.runfoot { position: fixed; bottom: -11mm; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: #1f3a8a;
+           border-top: 1px solid #c7d2ea; padding-top: 2px; }
+header { background: #1f3a8a; color: #fff; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; }
+header h1 { font-size: 17pt; margin: 0; }
+header .sub { font-size: 9.5pt; opacity: .92; margin-top: 2px; }
+.nameline { display: flex; justify-content: space-between; margin: 6px 2px 8px; font-size: 10.5pt; }
+.note { background: #eef3fb; border-right: 4px solid #1f3a8a; padding: 6px 10px; margin: 0 0 10px;
+        font-size: 10.5pt; border-radius: 3px; }
+.note p { margin: 2px 0; }
+h2 { break-after: avoid; font-size: 13pt; color: #1f3a8a; margin: 12px 0 6px; border-bottom: 1.5px solid #1f3a8a; padding-bottom: 2px; }
+.ex { display: flex; gap: 9px; margin: 0 0 13px; break-inside: avoid; }
+.numcol { flex: none; width: 36px; text-align: center; }
+.lvl { font-size: 7.5pt; line-height: 1.15; font-weight: bold; margin-top: 2px; }
+.num { margin: 1px auto 0; width: 25px; height: 25px; border-radius: 50%; background: #1f3a8a; color: #fff;
+       text-align: center; line-height: 25px; font-weight: bold; font-size: 11pt; }
+.num.star { background: #b45309; }
+.body { flex: 1; min-width: 0; }
+.lead { margin: 0 0 4px; }
+.p { margin: 3px 0; }
+.row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.row .q { flex: 1 1 250px; min-width: 0; }
+.figs { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin: 4px 0; }
+.fig { text-align: center; font-size: 10pt; break-inside: avoid; }
+.fig .cap { margin-top: 1px; font-weight: bold; }
+svg.plane { max-width: 100%; height: auto; }
+table.tbl { border-collapse: collapse; margin: 4px 0 6px; }
+table.tbl th, table.tbl td { border: 1.2px solid #1f3a8a; padding: 3px 11px; text-align: center; }
+table.tbl th { background: #dbe6fb; }
+.legend { font-size: 10.5pt; margin: 2px 0 2px; }
+.ans li { margin: 5px 0; }
+.ans ol { list-style: none; padding: 0; margin: 4px 0; }
+.small { font-size: 9.5pt; color: #444; }
+
+.grid2, .grid3, .grid4 { display: grid; gap: 7px 18px; margin: 4px 0 2px; }
+.grid2 { grid-template-columns: repeat(2, 1fr); }
+.grid3 { grid-template-columns: repeat(3, 1fr); }
+.grid4 { grid-template-columns: repeat(4, 1fr); }
+.it { white-space: nowrap; }
+.box { display: inline-block; width: 24px; height: 20px; border: 1.5px solid #1f3a8a; background: #fff;
+       vertical-align: middle; margin: 0 4px; border-radius: 2px; }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+      line-height: 1.05; font-size: .82em; margin: 0 1px; }
+.fr i { font-style: normal; border-bottom: 1.2px solid #111; padding: 0 2px; }
+.fr b { font-weight: normal; padding: 0 2px; }
+.grey { color: #666; font-size: 9.5pt; font-weight: normal; }
+.lines { display: flex; flex-direction: column; gap: 2px; margin: 4px 0; }
+.lines .fig { display: flex; align-items: center; gap: 8px; text-align: right; }
+.lines .fig .cap { margin: 0; min-width: 22px; }
+.ans li { margin: 5px 0; }
+.ans ol { list-style: none; padding: 0; margin: 4px 0; }
+.blank { display: inline-block; min-width: 42px; border-bottom: 1.4px solid #111; margin: 0 3px; height: 1em; }
+table.tbl td.l { text-align: right; }
+
+.help { margin-top: 5px; padding-top: 3px; border-top: 1px dashed #c7d2ea; font-size: 9.5pt; color: #4b5563; }
+.help b { color: #1f3a8a; }
+.exp { break-inside: avoid; border: 1.2px solid #c7d2ea; border-radius: 8px; padding: 6px 11px; margin: 0 0 8px; }
+.exp h3 { margin: 0 0 3px; font-size: 11.5pt; color: #1f3a8a; }
+.exp .ltr { white-space: nowrap; }
+</style></head><body><header><h1>הסברים — נושא 2: מספרים מכוונים וציר המספרים</h1><div class="sub">איך פותרים כל תרגיל, שלב אחר שלב · קוראים אחרי שניסית לבד</div></header><div class="topics"><span class="tl">חמשת הנושאים למבחן:</span><span class="chip"><b>נושא 1</b> · מערכת צירים וגרפים</span><span class="chip on"><b>נושא 2</b> · מספרים מכוונים וציר המספרים</span><span class="chip"><b>נושא 3</b> · חיבור מספרים מכוונים</span><span class="chip"><b>נושא 4</b> · הרחבת מערכת הצירים</span><span class="chip"><b>נושא 5</b> · זוויות</span></div><section class="exp"><h3>תרגיל 1</h3><b>השיטה:</b> בוחרים שתי שנתות עם מספרים, מחשבים את ההפרש ביניהם וסופרים כמה קפיצות יש ביניהן. הפרש : קפיצות = קפיצה אחת.<br><b>א:</b> בין <span class="ltr">−12</span> ל-−8 שתי קפיצות, <span class="ltr">4 : 2 = 2</span>. משמאל לימין: <span class="ltr">−14, ..., −10, ..., −4, ..., 0, 2</span>.<br><b>ב:</b> בין <span class="ltr">−0.6</span> ל-<span class="ltr">−0.2</span> שתי קפיצות, <span class="ltr">0.4 : 2 = 0.2</span>. ממשיכים בקפיצות של <span class="ltr">0.2</span> לשני הכיוונים.<br><b>ג:</b> בין −⅔ ל-⅓ שלוש קפיצות, <span class="ltr">1 : 3 = ⅓</span>. ה-0 נמצא שתי קפיצות מימין ל-−⅔.</section><section class="exp"><h3>תרגיל 2</h3><b>שלב 1:</b> בין <span class="ltr">−10</span> ל-0 יש 4 קפיצות, <span class="ltr">10 : 4 = 2.5</span>.<br><b>שלב 2:</b> סופרים קפיצות מהשנתה הרשומה הקרובה: A קפיצה אחת מימין ל-<span class="ltr">−10</span>: <span class="ltr">−10 + 2.5 = −7.5</span>; B קפיצה אחת משמאל ל-0: <span class="ltr">−2.5</span>; C שתי קפיצות מימין ל-0: <span class="ltr">2.5 + 2.5 = 5</span>.</section><section class="exp"><h3>תרגיל 3</h3><b>השיטה:</b> הופכים הכול לעשרוני: <span class="ltr">−1.2, −0.333..., −0.3, −0.25, −0.25</span>.<br>שלילי ״רחוק יותר מ-0״ הוא הקטן יותר. לכן <span class="ltr">−1.2</span> הכי קטן, ו-−¼ שווה ל-<span class="ltr">−0.25</span>.</section><section class="exp"><h3>תרגיל 4</h3><b>השיטה:</b> הופכים לאותה צורה (עשרוני) ומשווים. בשליליים — מי שקרוב ל-0 גדול יותר.<br>א. <span class="ltr">−0.75</span> מול <span class="ltr">−0.7</span>: <span class="ltr">−0.75</span> רחוק יותר, ולכן קטן. ב. <span class="ltr">−2½ = −2.5</span>. ג. <span class="ltr">−0.09</span> קרוב יותר ל-0 מ-<span class="ltr">−0.10</span>, ולכן גדול. ד. <span class="ltr">−⅓ = −0.333</span>..., רחוק יותר מ-<span class="ltr">−0.33</span>, ולכן קטן.</section><section class="exp"><h3>תרגיל 5</h3><b>הרעיון:</b> <span class="ltr">|x|</span> הוא המרחק מ-0.<br>א. מרחק קטן מ-5: מ-−4 עד 4 — 9 מספרים. ב. מרחק 3 או 4: <span class="ltr">−4, −3, 3, 4</span>. ג. השלמים בין <span class="ltr">−7.5</span> ל-<span class="ltr">3.2</span> הם −7 עד 3: שבעה שליליים, 0, ושלושה חיוביים — 11. ד. מרחק לא יכול להיות שלילי.</section><section class="exp"><h3>תרגיל 6</h3><b>א:</b> מספרים נגדיים נמצאים באותו מרחק מ-0. המרחק ביניהם 9, לכן כל אחד במרחק <span class="ltr">9 : 2 = 4.5</span>: ±<span class="ltr">4.5</span>.<br><b>ב:</b> מ-<span class="ltr">−18</span> ל-0 יש 18, ומ-0 ל-12 יש 12: <span class="ltr">18 + 12 = 30</span>. האמצע: חצי מ-30 הוא 15, ו-<span class="ltr">−18 + 15 = −3</span>.</section><section class="exp"><h3>תרגיל 7</h3><b>שלב 1:</b> מציירים: b משמאל, אחריו 0, ואז a. לכן b שלילי ו-a חיובי, ו-a גדול מ-b.<br><b>שלב 2:</b> b רחוק יותר מ-0, ולכן |b| גדול יותר.<br><b>שלב 3:</b> הנגדי של שלילי הוא חיובי. אם <span class="ltr">a = 3</span> אז |b| חייב להיות גדול מ-3, למשל <span class="ltr">b = −5</span>, ולא −2.</section><section class="exp"><h3>תרגיל 8</h3><b>השיטה:</b> מנסים מספרים — חיובי, שלילי ו-0. אם מצאת דוגמה אחת שלא מתאימה, הטענה לא נכונה.<br>א. 0 הוא הנגדי של עצמו. ב. <span class="ltr">|−5| &gt; |2|</span> אבל <span class="ltr">−5 &lt; 2</span>. ג. <span class="ltr">−0.5, −0.55, −0.555</span> ... — אינסוף. ד. הנגדי של שלילי הוא חיובי, וחיובי גדול משלילי. ה. לחיובי |x| = x, לשלילי |x| חיובי ולכן גדול מ-x.</section><section class="exp"><h3>תרגיל 9</h3><b>א:</b> שני השליליים: <span class="ltr">430 − 210 = 220</span>. הכינרת ואילת — משני צדי 0: <span class="ltr">210 + 10 = 220</span>.<br><b>ב:</b> חצי מ-<span class="ltr">220</span> הוא <span class="ltr">110</span>. מ-<span class="ltr">−430</span> עולים <span class="ltr">110</span>: <span class="ltr">−320</span>.<br><b>ג:</b> הנגדי של <span class="ltr">+10</span> הוא <span class="ltr">−10</span>, ואין מקום כזה ברשימה.</section><section class="exp"><h3>תרגיל 10</h3><b>א:</b> בין −2 ל-<span class="ltr">−1.9</span> יש מספרים עם שתי ספרות אחרי הנקודה: <span class="ltr">−1.99, −1.95, −1.91</span> ...<br><b>ב:</b> <span class="ltr">−½ = −0.5</span> ו-<span class="ltr">−¼ = −0.25</span>. כל מספר ביניהם מתאים, למשל <span class="ltr">−0.375 = −⅜ (</span>או <span class="ltr">−0.4)</span>.</section><section class="exp"><h3>תרגיל 11</h3><b>א:</b> משני צדי 0: <span class="ltr">3 + 5 = 8</span>. <b>ב:</b> מ-−3 הולכים 2 ימינה (לכיוון B): −1. <b>ג:</b> מ-5 הולכים 3 שמאלה <span class="ltr">(2)</span> או 3 ימינה <span class="ltr">(8)</span>.</section><section class="exp"><h3>תרגיל 12</h3><b>השיטה:</b> מחליפים כל מספר בערך המוחלט שלו: <span class="ltr">2.5, 1.8, 0.4, 3, 3</span>. ממיינים ומחזירים את המספרים המקוריים. ל-3 ול-−3 אותו ערך מוחלט.</section><section class="exp"><h3>תרגיל 13</h3><b>השיטה:</b> קודם רושמים את כל השלמים לפי התנאי הראשון, ואז מוחקים את מי שלא עומד בשני.<br>א. <span class="ltr">−2, −1, 0, 1 →</span> נשאר רק <span class="ltr">−2 (|−2| = 2)</span>. ב. 3 או <span class="ltr">−3 →</span> רק −3. ג. −5 עד <span class="ltr">6 →</span> רק <span class="ltr">−5, 5, 6</span>.</section><section class="exp"><h3>תרגיל 14</h3><b>השיטה:</b> מתחילים מהרמז הוודאי: אוסלו <span class="ltr">−8 (</span>הכי קר), אתונה <span class="ltr">+5 (</span>הכי חם), רומא 0. נשארו −3 ו-+3 — הם נגדיים, ומדריד החמה מביניהן: מדריד +3, פריז −3.</section></body></html>

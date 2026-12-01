@@ -37,7 +37,69 @@ def li(n, t):
     return f"<li><b>{n}.</b> {t}</li>"
 
 
+w1.CSS += """
+.help { margin-top: 5px; padding-top: 3px; border-top: 1px dashed #c7d2ea; font-size: 9.5pt; color: #4b5563; }
+.help b { color: #1f3a8a; }
+.exp { break-inside: avoid; border: 1.2px solid #c7d2ea; border-radius: 8px; padding: 6px 11px; margin: 0 0 8px; }
+.exp h3 { margin: 0 0 3px; font-size: 11.5pt; color: #1f3a8a; }
+.exp .ltr { white-space: nowrap; }
+"""
+
+
+def add_help(html, topic):
+    def rep(mo):
+        n = re.search(r'<div class="num(?: star)?">(\d+)', mo.group(0)).group(1)
+        hl = (f'<div class="help">לא הבנת? <b>הסבר מלא שלב אחר שלב:</b> פרק ״הסברים״ בסוף החוברת — '
+              f'נושא {topic}, תרגיל {n}.</div>')
+        return mo.group(0)[:-len("</div></section>")] + hl + "</div></section>"
+    return re.sub(r'<section class="ex">.*?</div></section>', rep, html, flags=re.S)
+
+
+MATH_RUN = re.compile(r"[0-9A-Za-z∢?|−+=:·.,/½⅓⅔¼¾⅚⅜°→≠()&; ]+")
+
+
+def wrap_math(html):
+    """עוטף ריצות מתמטיות (בטקסט שמחוץ ל-span.ltr) ב-span בכיוון שמאל-לימין, כדי שלא יתהפכו בתוך עברית."""
+    out, depth = [], 0
+    for tok in re.split(r"(<[^>]+>)", html):
+        if tok.startswith("<"):
+            if tok.startswith('<span class="ltr"'):
+                depth += 1
+            elif tok == "</span>" and depth:
+                depth -= 1
+            out.append(tok)
+            continue
+        if depth:
+            out.append(tok)
+            continue
+        def w(mo):
+            pieces = re.split(r"(?<=\S)(:)(?= )", mo.group(0))   # "שלילי: −2.5" - הנקודתיים שייכות למשפט
+            return "".join(p if p == ":" else w1_(p) for p in pieces)
+
+        def w1_(t):
+            core = t.strip(" .,;:")
+            if not core or not re.search(r"[0-9?]", core) or not re.search(r"[−+=:·→≠|()?]|&[lg]t;|\d.*\d", core) or len(core) < 3:
+                return t
+            i = t.index(core)
+            return t[:i] + f'<span class="ltr">{core}</span>' + t[i + len(core):]
+        out.append(MATH_RUN.sub(w, tok))
+    return "".join(out)
+
+
+def explain_page(topic):
+    import explain_v2 as X
+    E = X.EXPL[topic]
+    if topic == 5:
+        E = {MAP[o]: v for o, v in E.items() if o in MAP}
+    items = "".join(f'<section class="exp"><h3>תרגיל {n}</h3>{wrap_math(E[n])}</section>' for n in sorted(E))
+    w1.CUR_TOPIC[:] = [topic]
+    return w1.page(f"הסברים — נושא {topic}: {X.TITLES[topic]}",
+                   "איך פותרים כל תרגיל, שלב אחר שלב · קוראים אחרי שניסית לבד", items)
+
+
 def build(name, html):
+    if re.fullmatch(r"t\d", name):
+        html = add_help(html, int(name[1]))
     SRC.mkdir(parents=True, exist_ok=True)
     (SRC / f"{name}.html").write_text(html, encoding="utf-8")
     subprocess.run(["node", str(ROOT / "tools" / "html2pdf.js"), str(SRC / f"{name}.html"), str(OUT / f"{name}.pdf")],
@@ -551,9 +613,11 @@ def main():
     w1.CUR_TOPIC[:] = [5]; jobs += [("t5", t5()), ("t5-ans", t5_ans())]
     for name, html in jobs:
         build(name, html)
+    for t in range(1, 6):
+        build(f"e{t}", explain_page(t))
     W = ROOT / "worksheets"
     stud = [W / "00-study-guide.pdf", W / "00-cheat-sheet.pdf"] + [OUT / f"t{i}.pdf" for i in range(1, 6)] + \
-           [W / "06-mock-test.pdf", W / "06b-mock-angles.pdf"]
+           [W / "06-mock-test.pdf", W / "06b-mock-angles.pdf"] + [OUT / f"e{i}.pdf" for i in range(1, 6)]
     ans = [OUT / f"t{i}-ans.pdf" for i in range(1, 6)] + [W / "06-mock-answers.pdf", W / "06b-mock-angles-answers.pdf"]
     subprocess.run(["pdfunite", *map(str, stud), str(W / "packet-v2-student.pdf")], check=True)
     subprocess.run(["pdfunite", *map(str, ans), str(W / "packet-v2-answers.pdf")], check=True)
